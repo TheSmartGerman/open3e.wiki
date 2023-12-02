@@ -38,3 +38,6 @@ Die Ausgabe von "dmesg" zu prüfen kann ebenfalls nicht schaden
 `can0 690 [8] 21 01 4E 02 1B 01 00 55`
 
 
+
+![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/55c0166a-5e3a-40f5-97c5-3e817cba90ad)
+
