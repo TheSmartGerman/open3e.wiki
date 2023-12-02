@@ -20,3 +20,8 @@ Die Ausgabe von "dmesg" zu prüfen kann ebenfalls nicht schaden
 `dmesg | grep CAN`
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/a86a92b4-4300-493b-9ace-872db29cbeae)
 
+## Tool zum CAN Testen installieren
+
+![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/d94ca988-50ae-4369-ba4e-3bcbfb7bd7f2)
+
+
