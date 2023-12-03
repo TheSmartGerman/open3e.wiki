@@ -22,4 +22,10 @@ Sollte in vielen Fällen passen, ansonsten einfach entsprechend bearbeiten. Der 
 
 ihr könnt auch noch Argumente wie -r 256 und so dahinter schreiben und natürlich auch im args File ergänzen.
 
+## MQTT mit Username/Password
+
+Falls Du MQTT mit Username und Passwort verwendest, musst Du diese Angaben in einer Option zusammenfassen, siehe Readme:
+
+`-muser MQTTUSER:PASSW`
+
  
