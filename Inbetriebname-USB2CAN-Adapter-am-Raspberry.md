@@ -39,7 +39,14 @@ Die Ausgabe von "dmesg" zu prüfen kann ebenfalls nicht schaden
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/3e869d36-caac-46ee-b431-caf4209a425d)
 
 
+# CAN Interface automatisch starten
+
+Persönlich gefällt mir die Varianten mit _systemd-networkd_
+
+Hier die gesamte Anleitung: https://www.pragmaticlinux.com/2021/07/automatically-bring-up-a-socketcan-interface-on-boot/
 
 
-![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/55c0166a-5e3a-40f5-97c5-3e817cba90ad)
+    `sudo systemctl start systemd-networkd`
+
+    `sudo systemctl enable systemd-networkd`
 
