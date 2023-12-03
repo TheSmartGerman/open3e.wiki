@@ -27,13 +27,17 @@ Die Ausgabe von "dmesg" zu prüfen kann ebenfalls nicht schaden
 
 ### CANDUMP mit Filter
 
-`$ python3 Open3Eclient.py -c can0 -dev vcal -r 268 -v `
-
 `$ candump can0,680:7FFFFF,690:7FFFFF`
 `can0 680 [4] 03 22 01 0C`
 `can0 690 [8] 10 0C 62 01 0C 1C 01 17`
 `can0 680 [3] 30 00 00`
 `can0 690 [8] 21 01 4E 02 1B 01 00 55`
+
+## Testen ob alles tut
+`$ python3 Open3Eclient.py -c can0 -dev vcal -r 268 -v `
+
+![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/3e869d36-caac-46ee-b431-caf4209a425d)
+
 
 
 
