@@ -39,20 +39,19 @@ Erst einmal einen Service anlegen:
 
 `sudo nano /lib/systemd/system/open3e.service`
 
-Script anlegen
+Script anlegen, Achtung auf User verzeichniss anpassen
 
-`[Unit]`
-`Description=Custom Python Service`
-`After=multi-user.target`
-`Conflicts=getty@tty1.service`
- 
-`[Service]`
-`Type=simple`
-`ExecStart=/usr/bin/python3 /usr/bin/myscript.py`
-`StandardInput=tty-force`
- 
-`[Install]`
-`WantedBy=multi-user.target`
+`[Unit]
+Description=Open3e Service Script
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/bege/opne3e/Open3Eclient.py @args
+
+[Install]
+WantedBy=multi-user.target`
+
 
 
 
