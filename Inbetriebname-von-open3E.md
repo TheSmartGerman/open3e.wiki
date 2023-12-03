@@ -1,5 +1,3 @@
-Welcome to the open3e wiki!
-
 Inbetriebnahme CAN2USB Adapter:
 
 USB2CAN von Amazon: https://www.amazon.de/dp/B07Q812QK8?ref=ppx_yo2ov_dt_b_product_details&th=1
