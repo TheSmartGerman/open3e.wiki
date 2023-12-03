@@ -31,4 +31,29 @@ Falls Du MQTT mit Username und Passwort verwendest, musst Du diese Angaben in ei
 # Vorlagen
 https://github.com/MyHomeMyData/iob.vis.vitocal250
 
+# Script bei Systemstart automatisch starten
+
+Hier verwenden wir _systemctl_ https://tecadmin.net/setup-autorun-python-script-using-systemd/
+
+Erst einmal einen Service anlegen:
+
+`sudo nano /lib/systemd/system/open3e.service`
+
+Script anlegen
+
+`[Unit]`
+`Description=Custom Python Service`
+`After=multi-user.target`
+`Conflicts=getty@tty1.service`
+ 
+`[Service]`
+`Type=simple`
+`ExecStart=/usr/bin/python3 /usr/bin/myscript.py`
+`StandardInput=tty-force`
+ 
+`[Install]`
+`WantedBy=multi-user.target`
+
+
+
  
