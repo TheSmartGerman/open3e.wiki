@@ -50,3 +50,8 @@ Hier die gesamte Anleitung: https://www.pragmaticlinux.com/2021/07/automatically
 
     `sudo systemctl enable systemd-networkd`
 
+
+### CAN Statu abfragen
+
+`-details link show can0`
+
