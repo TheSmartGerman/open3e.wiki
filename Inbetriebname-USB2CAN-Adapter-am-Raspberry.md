@@ -53,5 +53,5 @@ Hier die gesamte Anleitung: https://www.pragmaticlinux.com/2021/07/automatically
 
 ### CAN Statu abfragen
 
-`-details link show can0`
+`ip -details link show can0`
 
