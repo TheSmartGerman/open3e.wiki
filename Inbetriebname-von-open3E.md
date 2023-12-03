@@ -42,12 +42,11 @@ Erst einmal einen Service anlegen:
 Script anlegen, Achtung auf User verzeichniss anpassen
 
 `[Unit]
-Description=Open3e Service Script
-After=multi-user.target
-
-[Service]
+Description=My test service
+After=multi-user.target[Service]
 Type=simple
-ExecStart=/usr/bin/python3 /home/bege/opne3e/Open3Eclient.py @args
+Restart=always
+ExecStart=/usr/bin/python3 /home/<username>/open3e/Open3Eclient.py @args
 
 [Install]
 WantedBy=multi-user.target`
