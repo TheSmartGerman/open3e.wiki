@@ -33,13 +33,18 @@ https://github.com/MyHomeMyData/iob.vis.vitocal250
 
 # Script bei Systemstart automatisch starten
 
-Hier verwenden wir _systemctl_ https://tecadmin.net/setup-autorun-python-script-using-systemd/
+Hier verwenden wir _systemctl_ 
+
+https://medium.com/codex/setup-a-python-script-as-a-service-through-systemctl-systemd-f0cc55a42267
 
 Erst einmal einen Service anlegen:
 
 `sudo nano /lib/systemd/system/open3e.service`
 
 Script anlegen, Achtung auf User verzeichniss anpassen
+
+
+![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/d58a4bdd-d354-47b5-87b7-2321a2388b49)
 
 `[Unit]
 Description=My test service
@@ -50,6 +55,12 @@ ExecStart=/usr/bin/python3 /home/<username>/open3e/Open3Eclient.py @args
 
 [Install]
 WantedBy=multi-user.target`
+
+
+
+
+![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/80304384-7a86-49f9-b2cb-3d55e3583f8e)
+
 
 
 
