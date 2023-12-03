@@ -28,4 +28,7 @@ Falls Du MQTT mit Username und Passwort verwendest, musst Du diese Angaben in ei
 
 `-muser MQTTUSER:PASSW`
 
+# Vorlagen
+https://github.com/MyHomeMyData/iob.vis.vitocal250
+
  
