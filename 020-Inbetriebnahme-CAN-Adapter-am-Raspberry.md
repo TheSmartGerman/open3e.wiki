@@ -73,6 +73,14 @@ Hier die gesamte Anleitung: https://www.pragmaticlinux.com/2021/07/automatically
 
     `sudo systemctl enable systemd-networkd`
 
+# Geräteverbindung
+## E380
+
+![E380CA_Einbau_1](https://github.com/TheSmartGerman/open3e/assets/9676982/7bfd9d37-03bf-4d08-a8f6-52943eec45b1)
+
+
+## Vitocal250
+
 # Verbindung mit Open3E
 Sollte soweit alles funktioniert haben, ist das CAN-Interface verfügbar. Wenn open3e schon installiert wurde, kann aus dem Open3E Ordner der Client gestartet werden
 
