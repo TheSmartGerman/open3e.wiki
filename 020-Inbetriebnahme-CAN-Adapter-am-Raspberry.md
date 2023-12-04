@@ -13,6 +13,8 @@ Hier noch einige Referenzen zum USB2CAN-Adapter, hier wird auch die Inbetriebnah
 https://github.com/INNO-MAKER/usb2can
 https://docs.rs-online.com/5b40/A700000008257389.pdf
 
+## Weitere CAN-Adapter
+
 
 
 # CAN Interface auf Funktion testen
@@ -28,7 +30,7 @@ Die Ausgabe von "dmesg" zu prüfen kann ebenfalls nicht schaden
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/d94ca988-50ae-4369-ba4e-3bcbfb7bd7f2)
 
-### CANDUMP mit Filter
+## CANDUMP mit Filter
 
 `$ candump can0,680:7FFFFF,690:7FFFFF`
 `can0 680 [4] 03 22 01 0C`
