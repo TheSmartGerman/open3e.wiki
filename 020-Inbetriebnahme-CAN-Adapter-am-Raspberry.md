@@ -19,7 +19,7 @@ Hier noch einige Referenzen zum USB2CAN-Adapter, hier wird auch die Inbetriebnah
 
 weitere CAN-Adapter hier einfügen
 
-# CAN Interface auf Funktion testen
+# CAN Interface auf Funktion prüfen
 Der CAN Adapter sollte vom System automatisch erkannt werden mit `ls usb` können angeschlossene USB Geräte angezeigt werden. Ist dies der Fall sollte als weiters Interface _can0_ zur Verfügung stehen.
 
 Mit ‘ifconfig -a’ kann geprüft werden ob Geräte ‘can0’ im System vorhanden ist
@@ -36,28 +36,36 @@ Man kann die Ausgabe auch auf _CAN_ Filtern:
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/a86a92b4-4300-493b-9ace-872db29cbeae)
 
+## CAN Interface initialisieren und starten
+Damit das CAN Interface verwendet werden kann, muss es mit der richtigen Bitrate gestartet werden.
+
+`sudo ip link set can0 type can bitrate 250000`
+`sudo ipconfig can0 up`
+
+
 ## Tool zum CAN Testen installieren
-Die Installation eines Tools, in diesem Fall _CAN-Utils_ ist nicht zwingend notwendig. Kann aber bei der Fehlersuche helfen.
+Die Installation eines Tools, in diesem Fall _can-utils_ ist nicht zwingend notwendig. Kann aber bei der Fehlersuche helfen.
 
-![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/d94ca988-50ae-4369-ba4e-3bcbfb7bd7f2)
+`sudo apt-get install can-utils`
 
-### Tool CANDUMP mit Filter
+Hiermit ist der _candump_ verfügbar
 
-`$ candump can0,680:7FFFFF,690:7FFFFF`
-`can0 680 [4] 03 22 01 0C`
-`can0 690 [8] 10 0C 62 01 0C 1C 01 17`
-`can0 680 [3] 30 00 00`
-`can0 690 [8] 21 01 4E 02 1B 01 00 55`
+## Tool CANDUMP mit Filter
 
-## Testen ob alles tut
-`$ python3 Open3Eclient.py -c can0 -dev vcal -r 268 -v `
+`
+$ candump can0,680:7FFFFF,690:7FFFFF
+can0 680 [4] 03 22 01 0C
+can0 690 [8] 10 0C 62 01 0C 1C 01 17
+can0 680 [3] 30 00 00
+can0 690 [8] 21 01 4E 02 1B 01 00 55
+`
 
-![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/3e869d36-caac-46ee-b431-caf4209a425d)
+## CAN Status abfragen
 
+`ip -details link show can0`
 
 # CAN Interface automatisch starten
-
-Persönlich gefällt mir die Varianten mit _systemd-networkd_
+Damit das CAN-Interface nach jedem Neustart auch wieder verfügbar ist, muss dieses jeweils initialisiert werden. Persönlich gefällt mir die Varianten mit _systemd-networkd_ am besten.
 
 Hier die gesamte Anleitung: https://www.pragmaticlinux.com/2021/07/automatically-bring-up-a-socketcan-interface-on-boot/
 
@@ -66,8 +74,16 @@ Hier die gesamte Anleitung: https://www.pragmaticlinux.com/2021/07/automatically
 
     `sudo systemctl enable systemd-networkd`
 
+# Verbindung mit Open3E
+Sollte soweit alles funktioniert haben, ist das CAN-Interface verfügbar. Wenn open3e schon installiert wurde, kann aus dem Open3E Ordner der Client gestartet werden
 
-### CAN Statu abfragen
+`$ python3 Open3Eclient.py -c can0 -dev vcal -r 268 -v `
 
-`ip -details link show can0`
+![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/3e869d36-caac-46ee-b431-caf4209a425d)
+
+
+
+
+
+
 
