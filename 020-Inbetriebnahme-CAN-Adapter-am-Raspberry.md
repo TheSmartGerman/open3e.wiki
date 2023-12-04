@@ -37,10 +37,11 @@ Man kann die Ausgabe auch auf _CAN_ Filtern:
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/a86a92b4-4300-493b-9ace-872db29cbeae)
 
 ## Tool zum CAN Testen installieren
+Die Installation eines Tools, in diesem Fall _CAN-Utils_ ist nicht zwingend notwendig. Kann aber bei der Fehlersuche helfen.
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/d94ca988-50ae-4369-ba4e-3bcbfb7bd7f2)
 
-## CANDUMP mit Filter
+### Tool CANDUMP mit Filter
 
 `$ candump can0,680:7FFFFF,690:7FFFFF`
 `can0 680 [4] 03 22 01 0C`
