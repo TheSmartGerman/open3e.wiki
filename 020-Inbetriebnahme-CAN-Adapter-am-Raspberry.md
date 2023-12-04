@@ -55,11 +55,11 @@ Hiermit ist der _candump_ verfügbar
 ## Tool CANDUMP mit Filter
 
 `
-$ candump can0,680:7FFFFF,690:7FFFFF
-can0 680 [4] 03 22 01 0C
-can0 690 [8] 10 0C 62 01 0C 1C 01 17
-can0 680 [3] 30 00 00
-can0 690 [8] 21 01 4E 02 1B 01 00 55
+$ candump can0,680:7FFFFF,690:7FFFFF |
+can0 680 [4] 03 22 01 0C |
+can0 690 [8] 10 0C 62 01 0C 1C 01 17 |
+can0 680 [3] 30 00 00 |
+can0 690 [8] 21 01 4E 02 1B 01 00 55 |
 `
 
 ## CAN Status abfragen
