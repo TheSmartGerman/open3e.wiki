@@ -39,18 +39,16 @@ Man kann die Ausgabe auch auf _CAN_ Filtern:
 ## CAN Interface initialisieren und starten
 Damit das CAN Interface verwendet werden kann, muss es mit der richtigen Bitrate gestartet werden.
 
-`sudo ip link set can0 type can bitrate 250000`
+`sudo ip link set can0 type can bitrate 250000`<br>
 `sudo ipconfig can0 up`
 
 
 ## Tool zum CAN Testen installieren
 Die Installation eines Tools, in diesem Fall _can-utils_ ist nicht zwingend notwendig. Kann aber bei der Fehlersuche helfen.
 
-
 `sudo apt-get install can-utils`
 
-
-Hiermit ist der _candump_ verfügbar
+Hiermit ist _candump_ verfügbar
 
 ## Tool CANDUMP mit Filter
 
