@@ -8,22 +8,32 @@ Dieser wird auch gleich mit einem passenden DSUB-9 Adapter geliefert.
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/be23146a-29cc-4914-ace2-aa51e7a53f36)
 
+Eine Treiberinstallation ist i.d.R. nicht notwendig.
+
 ### Handbücher zum CAN2USB-Adapter
 Hier noch einige Referenzen zum USB2CAN-Adapter, hier wird auch die Inbetriebnahme / Testen etc. beschrieben.
-https://github.com/INNO-MAKER/usb2can
-https://docs.rs-online.com/5b40/A700000008257389.pdf
+- https://github.com/INNO-MAKER/usb2can
+- https://docs.rs-online.com/5b40/A700000008257389.pdf
 
 ## Weitere CAN-Adapter
 
-
+weitere CAN-Adapter hier einfügen
 
 # CAN Interface auf Funktion testen
+Der CAN Adapter sollte vom System automatisch erkannt werden mit `ls usb` können angeschlossene USB Geräte angezeigt werden. Ist dies der Fall sollte als weiters Interface _can0_ zur Verfügung stehen.
+
 Mit ‘ifconfig -a’ kann geprüft werden ob Geräte ‘can0’ im System vorhanden ist
+
  `ifconfig -a`
+
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/85b71286-ae36-4687-ae1b-b86ee69199ca)
 
-Die Ausgabe von "dmesg" zu prüfen kann ebenfalls nicht schaden
+Ist der CAN-Adapter nicht im System vorhanden, kann mit _dmesg_ geprüft werden, ob es eine entsprechende Fehlermeldung im System gibt. 
+
+Man kann die Ausgabe auch auf _CAN_ Filtern:
+
 `dmesg | grep CAN`
+
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/a86a92b4-4300-493b-9ace-872db29cbeae)
 
 ## Tool zum CAN Testen installieren
