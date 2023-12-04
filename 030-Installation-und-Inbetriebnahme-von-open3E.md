@@ -46,14 +46,14 @@ Script anlegen, Achtung auf User verzeichniss anpassen
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/d58a4bdd-d354-47b5-87b7-2321a2388b49)
 
-`[Unit]
-Description=My test service
-After=multi-user.target[Service]
-Type=simple
-Restart=always
-ExecStart=/usr/bin/python3 /home/<username>/open3e/Open3Eclient.py @args
+`[Unit]<br>
+Description=My test service<br>
+After=multi-user.target[Service]<br>
+Type=simple<br>
+Restart=always<br>
+ExecStart=/usr/bin/python3 /home/<username>/open3e/Open3Eclient.py @args<br>
 
-[Install]
+[Install]<br>
 WantedBy=multi-user.target`
 
 
