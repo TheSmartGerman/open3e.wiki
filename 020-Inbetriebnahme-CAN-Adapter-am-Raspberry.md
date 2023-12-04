@@ -1,4 +1,4 @@
-# Inbetriebnahme CAN2USB Adapter
+# USB-CAN Adapter
 ## USB2CAN Adapter von INNO-Maker
 Der USB2CAN Adapter von INNO Maker ist z.B. bei Amazon zu bekommen: https://www.amazon.de/dp/B07Q812QK8?ref=ppx_yo2ov_dt_b_product_details&th=1
 
