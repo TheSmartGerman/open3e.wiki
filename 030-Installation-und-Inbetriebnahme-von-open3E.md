@@ -33,9 +33,7 @@ https://github.com/MyHomeMyData/iob.vis.vitocal250
 
 # Script bei Systemstart automatisch starten
 
-Hier verwendet _systemd_ letztlich hat diese Anleitung zum Erfolg geführt -> Script im Verzeichnis ausführen. 
-https://www.codementor.io/@ufuksfk/how-to-run-a-python-script-in-linux-with-systemd-1nh2x3hi0e
-Mit dem Ausführen des Python Scripts in _/usr/bin/python_ mit dem Übergabeparamter @args war nicht möglich. Vermutlich muss das "args" File auch kopiert werden. Daher die folgende Lösung:
+Hier verwendet _systemd_ letztlich hat [diese Anleitung](https://www.codementor.io/@ufuksfk/how-to-run-a-python-script-in-linux-with-systemd-1nh2x3hi0e) zum Erfolg geführt -> Script im Verzeichnis ausführen. Mit dem Ausführen des Python Scripts in _/usr/bin/python_ mit dem Übergabeparamter @args war nicht möglich. Vermutlich muss das "args" File auch kopiert werden. Daher die folgende Lösung:
 
 Erst einmal einen Service anlegen:
 
