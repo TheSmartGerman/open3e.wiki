@@ -1,5 +1,22 @@
 
 # Raspberry aufsetzen
+Im Internet gibt es genug Anleitungen ein Raspberry aufzusetzen. Diese ist sicher sehr Umfangreich: https://www.raspberrypi.com/documentation/computers/getting-started.html
+
+Empfehlung (persönlicher Geschmack):
+- Mit Raspberry Pi Imager SD-Karte erstellen
+- Lite OS (ohne Desktop)
+- Alle Einstellungen am Raspberry Pi Imager vornehmen
+-- Wifi Netzwerk / Password
+-- Sprache / Zeitzone
+-- Hostname
+-- SSH aktiviren
+-- alternativen User (nicht Pi)
+
+Im prinzip kann, wenn alles aufgesetzt ist und der Pi nur noch von CAN auf MQTT umsetzt die SD Karte auf "nur lesen" gesetzt werden. 
+https://www.hamspirit.de/10871/raspberry-pi-mit-read-only-filesystem-optimieren-ideal-fuer-den-portablen-einsatz/
+
+
+
 
 # Open3E Installieren
 - readme.md
