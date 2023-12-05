@@ -29,7 +29,7 @@ HomeAssistant wird jede der Dateien beim Boot einlesen und auswerten.
 
 ## Beispielkonfigurationen
 Basieren auf dieser Vorlage: https://github.com/MyHomeMyData/iob.vis.vitocal250 Daten für Homeassistant. 
-* [Vitocal250](homeautomation/homeassistant.txt)
+* [Vitocal250](../open3e/homeautomation/homeassistant.txt)
 
 Weitere Vorlagen könnten hier abgelegt werden.
 * VX3
