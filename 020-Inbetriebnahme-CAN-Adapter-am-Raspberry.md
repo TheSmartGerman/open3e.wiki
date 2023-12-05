@@ -75,12 +75,49 @@ can0 690 [8] 21 01 4E 02 1B 01 00 55
 # CAN Interface automatisch starten
 Damit das CAN-Interface nach jedem Neustart auch wieder verfügbar ist, muss dieses jeweils initialisiert werden. Persönlich gefällt mir die Varianten mit _systemd-networkd_ am besten.
 
-Hier die gesamte Anleitung: https://www.pragmaticlinux.com/2021/07/automatically-bring-up-a-socketcan-interface-on-boot/
+Hier die gesamte Anleitung: https://www.pragmaticlinux.com/2021/07/automatically-bring-up-a-socketcan-interface-on-boot/ "NetworkManager versus systemd-networkd for managing SocketCAN network interfaces"
+
+Hier die Kurzfassung:
+systemd-networkd service aktivieren:
+
+`sudo systemctl start systemd-networkd`
+
+`sudo systemctl enable systemd-networkd`
+
+Damit sollte der _systemd-networkd_ Service beim booten starten
+
+Nun den das _SocketCAN_ Netzwerkinterface konfigurieren:
+
+Mit _nano_ die 80-can.network Datei öffenen:
+
+`sudo nano /etc/systemd/network/80-can.network`
+
+Folgendes eintragen (für CAN0 und 250K):
+
+```
+[Match]
+Name=can0
+
+[CAN]
+BitRate=250K
+RestartSec=100ms
+```
+
+Datei speichern und beenden
+
+Nun den Dienst neu starten um die Anpassungen zu übernehmen:
+
+`sudo systemctl restart systemd-networkd`
+
+Püfen ob die CAN-Einstellungen passen, die Bitrate sollte nun auf 250000 stehen
+
+`ip -details link show can0`
+
+Sollte es Probleme geben, kann der Status wie folgt abgefragt werden:
+
+`sudo systemctl status systemd-networkd`
 
 
-    `sudo systemctl start systemd-networkd`
-
-    `sudo systemctl enable systemd-networkd`
 
 # Geräteverbindung
 ## E380
