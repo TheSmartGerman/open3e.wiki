@@ -43,7 +43,7 @@ Script anlegen, Achtung auf User verzeichniss anpassen
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/aa8b0be0-7138-43ce-b115-cdff0746b5f8)
 
-```
+```shell
 [Unit]
 Description=Open3e Service Script
 After=multi-user.target
