@@ -42,7 +42,7 @@ Damit das CAN Interface verwendet werden kann, muss es mit der richtigen Bitrate
 ```
 sudo ip link set can0 type can bitrate 250000
 sudo ipconfig can0 up
-´´´
+```
 
 
 ## Tool zum CAN Testen installieren
