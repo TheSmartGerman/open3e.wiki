@@ -6,7 +6,7 @@ Sinnvoll ist es z.B. pro angebundener Hardware eine Datei zu generieren.<br>
 
 Folgende Programmzeile ist in der "config/configuration.yaml" zu hinterlegen:
 
-```
+```yaml
 mqtt:
   -sensor: !include_dir_merge_list mqtts/
 ```
@@ -17,7 +17,7 @@ In diesem Verzeichnis können die .yaml gesammelt werden (bestehende MQTT-Sensor
 
 Die .yaml Datei muss die passenden MQTT Topics enthalten um zu den DIDs passende Sensoren abzubilden z.B.
 
-```
+```yaml
     - state_topic: open3e/vitocal/268
       name: Open3e Vitocal 268      
       unique_id: open3e_vitocal_268
