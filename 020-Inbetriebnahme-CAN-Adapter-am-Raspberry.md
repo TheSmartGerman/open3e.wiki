@@ -39,8 +39,10 @@ Man kann die Ausgabe auch auf _CAN_ Filtern:
 ## CAN Interface initialisieren und starten
 Damit das CAN Interface verwendet werden kann, muss es mit der richtigen Bitrate gestartet werden.
 
-`sudo ip link set can0 type can bitrate 250000`<br>
-`sudo ipconfig can0 up`
+```
+sudo ip link set can0 type can bitrate 250000
+sudo ipconfig can0 up
+´´´
 
 
 ## Tool zum CAN Testen installieren
@@ -52,11 +54,13 @@ Hiermit ist _candump_ verfügbar
 
 ## Tool CANDUMP mit Filter
 
-`$ candump can0,680:7FFFFF,690:7FFFFF` <br>
-`can0 680 [4] 03 22 01 0C` <br>
-`can0 690 [8] 10 0C 62 01 0C 1C 01 17` <br>
-`can0 680 [3] 30 00 00` <br>
-`can0 690 [8] 21 01 4E 02 1B 01 00 55` <br>
+```
+$ candump can0,680:7FFFFF,690:7FFFFF
+can0 680 [4] 03 22 01 0C
+can0 690 [8] 10 0C 62 01 0C 1C 01 17
+can0 680 [3] 30 00 00
+can0 690 [8] 21 01 4E 02 1B 01 00 55
+```
 
 
 ## CAN Status abfragen
