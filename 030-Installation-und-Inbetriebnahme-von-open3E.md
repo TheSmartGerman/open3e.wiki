@@ -43,20 +43,20 @@ Script anlegen, Achtung auf User verzeichniss anpassen
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/aa8b0be0-7138-43ce-b115-cdff0746b5f8)
 
+```
+[Unit]
+Description=Open3e Service Script
+After=multi-user.target
 
-`[Unit]`<br>
-`Description=Open3e Service Script`<br>
-`After=multi-user.target`<br>
-<br>
-`[Service]<`<br>
-`Type=simple`<br>
-`Restart=on-failure`<br>
-`User=bege`<br>
-`ExecStart=/bin/bash -c 'cd /home/bege/open3e/ && python Open3Eclient.py @args'`<br>
-<br>
-`[Install]`<br>
-`WantedBy=multi-user.target`<br>
+[Service]
+Type=simple
+Restart=on-failure
+User=bege
+ExecStart=/bin/bash -c 'cd /home/bege/open3e/ && python Open3Eclient.py @args'
 
+[Install]
+WantedBy=multi-user.target
+```
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/7c56cfd9-6502-4c5e-8ddc-33bed0f301a5)
 
 
