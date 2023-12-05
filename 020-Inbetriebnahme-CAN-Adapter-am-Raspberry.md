@@ -54,7 +54,7 @@ Hiermit ist _candump_ verfügbar
 
 ## Tool CANDUMP mit Filter
 
-```
+```shell
 $ candump can0,680:7FFFFF,690:7FFFFF
 can0 680 [4] 03 22 01 0C
 can0 690 [8] 10 0C 62 01 0C 1C 01 17
