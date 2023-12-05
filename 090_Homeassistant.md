@@ -6,8 +6,10 @@ Sinnvoll ist es z.B. pro angebundener Hardware eine Datei zu generieren.<br>
 
 Folgende Programmzeile ist in der "config/configuration.yaml" zu hinterlegen:
 
-`mqtt:
-  -sensor: !include_dir_merge_list mqtts/`
+```
+mqtt:
+  -sensor: !include_dir_merge_list mqtts/
+```
 
 Die einzelnen MQTT-Konfigurationen werden dann in einem Unterverzeichnis namens "mqtts" hinterlegt.
 Dieses muss händisch erstellt werden.
