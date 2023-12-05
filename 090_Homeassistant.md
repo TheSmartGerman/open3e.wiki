@@ -11,10 +11,18 @@ mqtt:
   -sensor: !include_dir_merge_list mqtts/
 ```
 
-Die einzelnen MQTT-Konfigurationen werden dann in einem Unterverzeichnis namens "mqtts" hinterlegt.
-Dieses muss händisch erstellt werden.
+Die einzelnen MQTT-Konfigurationen werden dann in einem Unterverzeichnis namens "mqtts" hinterlegt. Dieses muss händisch erstellt werden.
 
 In diesem Verzeichnis können die .yaml gesammelt werden (bestehende MQTT-Sensoren und die neuen).
+
+Die .yaml Datei muss die passenden MQTT Topics enthalten um zu den DIDs passende Sensoren abzubilden z.B.
+
+```
+    - state_topic: open3e/vitocal/268
+      name: Open3e Vitocal 268      
+      unique_id: open3e_vitocal_268
+      icon: mdi:tbd
+```
 
 Nun müssen die .yaml Dateien an dieser Stelle abgelegt werden.
 HomeAssistant wird jede der Dateien beim Boot einlesen und auswerten.
