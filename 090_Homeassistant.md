@@ -1,4 +1,27 @@
 # Homeassistant
 ## MQTT Sensor in configuration.yaml anlegen
 
-## Vorlagen für Dits
+Um die Übersichtlichkeit der configuration.yaml zu wahren, können getrennte MQTT-Config-Dateien genutzt werden.<br>
+Sinnvoll ist es z.B. pro angebundener Hardware eine Datei zu generieren.<br>
+
+Folgende Programmzeile ist in der "config/configuration.yaml" zu hinterlegen:
+
+`mqtt:
+  -sensor: !include_dir_merge_list mqtts/`
+
+Die einzelnen MQTT-Konfigurationen werden dann in einem Unterverzeichnis namens "mqtts" hinterlegt.
+Dieses muss händisch erstellt werden.
+
+In diesem Verzeichnis können die .yaml gesammelt werden (bestehende MQTT-Sensoren und die neuen).
+
+Nun müssen die .yaml Dateien an dieser Stelle abgelegt werden.
+HomeAssistant wird jede der Dateien beim Boot einlesen und auswerten.
+
+## Beispielkonfigurationen
+Basieren auf dieser Vorlage: https://github.com/MyHomeMyData/iob.vis.vitocal250 Daten für Homeassistant. 
+* Vitocal250
+
+Weitere Vorlagen könnten hier abgelegt werden.
+* VX3
+* ...
+
