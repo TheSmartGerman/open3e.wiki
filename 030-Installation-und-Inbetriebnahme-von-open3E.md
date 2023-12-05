@@ -29,7 +29,13 @@ ToDo
 
 # Scannen der Systems
 
-wir haben das Tool Open3E_depictSytem.py hinzugefügt, was das System abscannt und die  Konfigurationsdatei devices.json sowie die datapoints_Xy.py erzeugt. Open3Eclient dann mit der Kommandozeilenoption `-cnfg devices.json` ausführen
+Das Tool _Open3E_depictSytem.py_ scannt das System ab und erstellt die Konfigurationsdatei devices.json sowie die datapoints_Xy.py. Open3Eclient dann mit der Kommandozeilenoption `-cnfg devices.json` ausführen
+
+Der Ablauf von
+
+`$ python3 Open3E_depictSystem.py`
+
+ist sehr zeitaufwendig, dies kann einige Minuten in Anspruch nehmen.
 
 # Args per File übergeben
 
