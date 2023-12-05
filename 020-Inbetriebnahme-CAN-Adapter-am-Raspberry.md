@@ -15,6 +15,9 @@ Hier noch einige Referenzen zum USB2CAN-Adapter, hier wird auch die Inbetriebnah
 - https://github.com/INNO-MAKER/usb2can
 - https://docs.rs-online.com/5b40/A700000008257389.pdf
 
+### Gehäuse für USB2CAN Adapter
+Noch zu prüfen, aber es scheint ein 3D-Druck Gehäuse zu geben: https://www.printables.com/de/model/535609-innomaker-usb2can-module-case
+
 ## Weitere CAN-Adapter
 
 weitere CAN-Adapter hier einfügen
