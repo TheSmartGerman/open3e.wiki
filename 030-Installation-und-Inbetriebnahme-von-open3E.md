@@ -72,19 +72,15 @@ devices.json
 Falls Du MQTT mit Username und Passwort verwendest, musst Du diese Angaben in einer Option zusammenfassen, siehe Readme:
 
 `-muser MQTTUSER:PASSW`
-
-# Vorlagen
-https://github.com/MyHomeMyData/iob.vis.vitocal250
-
 # Script bei Systemstart automatisch starten
 
 Hier verwendet _systemd_ letztlich hat [diese Anleitung](https://www.codementor.io/@ufuksfk/how-to-run-a-python-script-in-linux-with-systemd-1nh2x3hi0e) zum Erfolg geführt -> Script im Verzeichnis ausführen. Mit dem Ausführen des Python Scripts in _/usr/bin/python_ mit dem Übergabeparamter @args war nicht möglich. Vermutlich muss das "args" File auch kopiert werden. Daher die folgende Lösung:
 
-Erst einmal einen Service anlegen:
+Erst einmal einen Service anlegen, hier passend open3e benannt:
 
 `sudo nano /lib/systemd/system/open3e.service`
 
-Script anlegen, Achtung auf User verzeichniss anpassen
+Script anlegen, Achtung auf User anpassen
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/aa8b0be0-7138-43ce-b115-cdff0746b5f8)
 
@@ -102,7 +98,51 @@ ExecStart=/bin/bash -c 'cd /home/bege/open3e/ && python Open3Eclient.py @args'
 [Install]
 WantedBy=multi-user.target
 ```
+Laut Anleitung die Berechtigung anpssen:
+
+`sudo chmod 644 /lib/systemd/system/open3e.service`
+
+Nun einen Reload durchführen und den Service aktivieren:
+
+```
+sudo systemctl daemon-reload
+sudo systemctl enable open3e.service
+```
+
+Nun kann der Status abgefragt werden:
+
+`systemctl status open3e.service`
+
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/7c56cfd9-6502-4c5e-8ddc-33bed0f301a5)
+
+Weitere Kommandos die hilfreich sein können:
+```
+# start a service
+sudo systemctl start application.service
+sudo systemctl start application
+
+# stop a service
+sudo systemctl stop application.service
+
+# restart a service
+sudo systemctl restart application.service
+
+# reload a service
+sudo systemctl reload application.service
+
+# enable a service
+sudo systemctl enable application.service
+
+# disable a service
+sudo systemctl disable application.service
+
+# get the status log of a service
+systemctl status application.service
+```
+
+Sollte sowohl der CAN und open3e eingerichtet worden sein, kann testweise ein Neustart erfolgen. Wenn alles erfolgreich war, sollte das CAN-Interface aktiv sein und open3e "aktive (running)"
+
+## Fehlerbehebung
 
 
 
