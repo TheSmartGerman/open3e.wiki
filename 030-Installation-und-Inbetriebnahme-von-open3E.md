@@ -19,9 +19,13 @@ https://www.hamspirit.de/10871/raspberry-pi-mit-read-only-filesystem-optimieren-
 
 
 # Open3E Installieren
+Anweisungen auf der Startseite folgen:
 - readme.md
 
-## aktuelles Projekt laden
+## Open3e von Gibhub updaten
+Die Entwicklung schreitet stetig vorran. Wie kann ich die aktuellsten Daten von GitHub laden.
+
+ToDo
 
 # Scannen der Systems
 
@@ -38,6 +42,30 @@ Sollte in vielen Fällen passen, ansonsten einfach entsprechend bearbeiten. Der 
 ![HerrP_1-1700582839508](https://github.com/TheSmartGerman/open3e/assets/9676982/54619d4a-1995-4632-9f29-6b7c11a29a72)
 
 ihr könnt auch noch Argumente wie -r 256 und so dahinter schreiben und natürlich auch im args File ergänzen.
+
+Hier noch eine Umfangreichere Konfig:
+
+```
+--can
+can0
+--dev
+vcal
+--read
+268,269,271,274,284,318,320,321,322,324,325,355,381,389,391,396,1043,1769,1771,1772,1775,1776,2333,2334,2346,2351,2487,2488,2496,2735,3016
+--timestep
+30
+--mqtt
+192.168.178.100:1883:open3e/vitocal250
+--mqttformatstring
+{device}_{ecuAddr:03X}_{didNumber:04d}_{didName}
+--mqttuser
+mqttusr:mqttpw
+--listen
+open3e/cmnd
+--config
+devices.json
+
+```
 
 ## MQTT mit Username/Password
 
