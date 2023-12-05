@@ -39,7 +39,7 @@ Man kann die Ausgabe auch auf _CAN_ Filtern:
 ## CAN Interface initialisieren und starten
 Damit das CAN Interface verwendet werden kann, muss es mit der richtigen Bitrate gestartet werden.
 
-```
+```bash
 sudo ip link set can0 type can bitrate 250000
 sudo ipconfig can0 up
 ```
