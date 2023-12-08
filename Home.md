@@ -1,1 +1,3 @@
-Welcome to the open3e wiki!
+# Welcome to the open3e wiki!
+
+Inhalt es Wikis
