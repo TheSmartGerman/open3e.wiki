@@ -122,11 +122,23 @@ Sollte es Probleme geben, kann der Status wie folgt abgefragt werden:
 # Geräteverbindung
 ## E380
 
+ACHTUNG! Diese Anbindung ist bei einem isolierten, also Potential-freien CAN Interface nicht empfehlenswert! Ein isolierter Adapter muss an ein Potential gebunden werden, damit die Signale nicht clipen. 
+
+Es wird dringend empfohlen, den Adapter mit einer 3-Draht-Verbindung an ein Viessmann One-Base Gerät anzuschliessen und nicht an den ohne erkennbaren Ground ausgeführten zugekauften Energiezähler.   
+
 ![E380CA_Einbau_1](https://github.com/TheSmartGerman/open3e/assets/9676982/7bfd9d37-03bf-4d08-a8f6-52943eec45b1)
 
 
 ## Vitocal250
 
+![grafik](https://github.com/TheSmartGerman/open3e/assets/122479122/28fff713-9719-4f1c-a832-41b98864b39a)
+
+```
+CAN   d-Sub
+ L  - Pin 2
+GND - Pin 3
+ H  - Pin 7
+```
 # Verbindung mit Open3E
 Sollte soweit alles funktioniert haben, ist das CAN-Interface verfügbar. Wenn open3e schon installiert wurde, kann aus dem Open3E Ordner der Client gestartet werden
 
