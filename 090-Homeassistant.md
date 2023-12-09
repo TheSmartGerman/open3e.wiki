@@ -27,6 +27,18 @@ Die .yaml Datei muss die passenden MQTT Topics enthalten um zu den DIDs passende
 Nun müssen die .yaml Dateien an dieser Stelle abgelegt werden.
 HomeAssistant wird jede der Dateien beim Boot einlesen und auswerten.
 
+## MQTT Topics
+Je nach Formatierung des Formatstrings, sehen die Topic unterschiedlich aus. diese müssen ggf. in der YAML angepasst werden.
+
+```
+-mfstr MQTTFORMATSTRING, --mqttformatstring MQTTFORMATSTRING
+                        mqtt formatstring e.g. {ecuAddr:03X}_{device}_{didNumber:04d}_{didName}
+```
+
+TBD - Sinnvolle Formatierung
+
+
+
 ## Einfaches Beispiel
 
 ```
