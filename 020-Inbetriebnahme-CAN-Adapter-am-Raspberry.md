@@ -122,7 +122,7 @@ Sollte es Probleme geben, kann der Status wie folgt abgefragt werden:
 # Geräteverbindung
 ## E380
 
-ACHTUNG! Diese Anbindung ist bei einem isolierten, also Potential-freien CAN Interface nicht empfehlenswert! Ein isolierter Adapter muss an ein Potential gebunden werden, damit die Signale nicht clipen. 
+ACHTUNG! Diese Anbindung ist bei einem isolierten, also Potential-freien CAN Interface nicht empfehlenswert! Ein isolierter Adapter sollte tunlichst an ein Bezugs-Potential gebunden werden, damit die Signale nicht clipen.
 
 Es wird dringend empfohlen, den Adapter mit einer 3-Draht-Verbindung an ein Viessmann One-Base Gerät anzuschliessen und nicht an den ohne erkennbaren Ground ausgeführten zugekauften Energiezähler.   
 
@@ -139,6 +139,17 @@ CAN   d-Sub
 GND - Pin 3
  H  - Pin 7
 ```
+
+# CAN Bus - Aufbau, Terminierung
+
+Ein CAN Bus soll gewähnlich in Form eines linienförmigen Hauptstranges aufgebaut werden und an jedem der zwei Enden mit je genau einem Widerstand a 120 Ohm zwischen CAN_HI und CAN_LO beschaltet sein. Zu hoher oder zu niedriger Widerstand auf dem Bus ist eine der häufigsten Ursachen von Kommunikationsproblemen beim CAN Bus. Stichleitungen sollen vergleichsweise kurz gehalten werden, CAN ist da aber nicht sonderlich empfindlich. Die Widerstände dienen weniger der Vermeidung irgendwelcher Leitungsreflektionen, sondern primär dazu, einen rezessiven Zustand (also alle Treiber hochohmig) auf 0 Volt Differenzspannung 'zusammen zu ziehen'.
+
+Es ist gewöhnlich wichtiger und effektiver, die Adern CAN_HI und CAN_LO miteinander zu verdrillen als diese abzuschirmen. Beides zusammen schadet in den seltensten Fällen. Für sehr lange Leitungen und sehr hohe Baudraten gibt es ganz tolle teure Kabel, aber schon mit einem alten LAN Kabel erzielt man allerbeste Ergebnisse, wenn man die verdrillten Paare nutzt (man kann auch zwei Paare parallel benutzen). Bei 'gewöhnlichen' Längen kann man eine zuverlässige Verbindung auch schon mit verdrilltem Klingeldraht herstellen ;-)
+
+Sollten 'Verständigungsprobleme' in der CAN Kommunikation auftreten, erhält man mit folgendem Kommando weitreichende Informationen, die bei der Fehlersuche durchaus nützlich sein können:
+
+`ip -details -statistics link show can0` 
+
 # Verbindung mit Open3E
 Sollte soweit alles funktioniert haben, ist das CAN-Interface verfügbar. Wenn open3e schon installiert wurde, kann aus dem Open3E Ordner der Client gestartet werden
 
