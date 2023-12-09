@@ -140,7 +140,7 @@ GND - Pin 3
  H  - Pin 7
 ```
 
-### Vitocal 250-A
+## Vitocal 250-A
 
 Aus der "Montage- und Serviceanleitung für die Fachkraft" (6169469 DE 10/2021)
 
