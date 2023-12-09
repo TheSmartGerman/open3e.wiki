@@ -27,6 +27,26 @@ Die .yaml Datei muss die passenden MQTT Topics enthalten um zu den DIDs passende
 Nun müssen die .yaml Dateien an dieser Stelle abgelegt werden.
 HomeAssistant wird jede der Dateien beim Boot einlesen und auswerten.
 
+## Einfaches Beispiel
+
+```
+mqtt:
+  sensor:
+    - name: "Heizung_Aussentemperatur"
+      unique_id: "Heizung_Aussentemperatur"
+      state_topic: "open3e/OutsideTemperatureSensor/Actual"
+      unit_of_measurement: "°C"
+      state_class: measurement
+      device_class: temperature
+```
+
+
+Ergibt:
+
+![Stefan_Ge_0-1702142209325](https://github.com/TheSmartGerman/open3e/assets/9676982/4f18f1a0-3a80-4b56-aaa7-ef2b841f1420)
+
+ 
+
 ## Beispielkonfigurationen
 Basieren auf dieser Vorlage: https://github.com/MyHomeMyData/iob.vis.vitocal250 Daten für Homeassistant. 
 * [Vitocal250](../homeautomation/homeassistant.txt)
@@ -34,4 +54,12 @@ Basieren auf dieser Vorlage: https://github.com/MyHomeMyData/iob.vis.vitocal250 
 Weitere Vorlagen könnten hier abgelegt werden.
 * VX3
 * ...
+
+## MQTT Explorer als Hilfestellung
+Mit Hilfe des MQTT Explorer können die Topics eingesehen und eingepflegt werden
+
+![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/42896b55-5814-4e5e-94ac-528677036ddc)
+
+
+
 
