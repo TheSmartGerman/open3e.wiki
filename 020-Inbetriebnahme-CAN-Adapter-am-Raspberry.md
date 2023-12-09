@@ -122,9 +122,9 @@ Sollte es Probleme geben, kann der Status wie folgt abgefragt werden:
 # Geräteverbindung
 ## E380
 
-ACHTUNG! Diese Anbindung ist bei einem isolierten, also Potential-freien CAN Interface nicht empfehlenswert! Ein isolierter Adapter sollte tunlichst an ein Bezugs-Potential gebunden werden, damit die Signale nicht clipen.
+ACHTUNG! Diese Anbindung ist bei einem isolierten, also Potential-freien CAN Interface nicht empfehlenswert! Ein isolierter Adapter sollte tunlichst an ein Bezugs-Potential gebunden werden, damit die Signale nicht clipen. Bei CAN_HI/LO handelt es sich zwar um ein differentielles Signal, jedoch muss jeder Port bei üblichen Transceivern im Bereich -27..40V gegenüber CAN_GND liegen.   
 
-Es wird dringend empfohlen, den Adapter mit einer 3-Draht-Verbindung an ein Viessmann One-Base Gerät anzuschliessen und nicht an den ohne erkennbaren Ground ausgeführten zugekauften Energiezähler.   
+Es wird dringend empfohlen, den Adapter mit einer 3-Draht-Verbindung an ein Viessmann One-Base Gerät anzuschliessen und nicht an den ohne erkennbaren Ground ausgeführten zugekauften Energiezähler.
 
 ![E380CA_Einbau_1](https://github.com/TheSmartGerman/open3e/assets/9676982/7bfd9d37-03bf-4d08-a8f6-52943eec45b1)
 
