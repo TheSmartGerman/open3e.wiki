@@ -140,6 +140,15 @@ GND - Pin 3
  H  - Pin 7
 ```
 
+### Vitocal 250-A
+
+Aus der "Montage- und Serviceanleitung für die Fachkraft" (6169469 DE 10/2021)
+
+![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/e8ef8f93-c79a-4af4-bdde-34efc9211fd1)
+
+![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/17abccaa-f390-4a72-bd4b-c8ebcbdac3af)
+
+
 # CAN Bus - Aufbau, Terminierung
 
 Ein CAN Bus soll gewöhnlich in Form eines linienförmigen Hauptstranges aufgebaut werden und an jedem der zwei Enden mit je genau einem Widerstand a 120 Ohm zwischen CAN_HI und CAN_LO beschaltet sein. Zu hoher oder zu niedriger Widerstand auf dem Bus ist eine der häufigsten Ursachen von Kommunikationsproblemen beim CAN Bus. Die Widerstände dienen weniger der Vermeidung irgendwelcher Leitungsreflektionen, sondern primär dazu, einen rezessiven Zustand (also alle Treiber hochohmig) auf 0 Volt Differenzspannung 'zusammen zu ziehen'. Bei zu hohem Widerstand wird das Signal nicht schnell genug klein genug, bei zu niedigem Widerstand schafft es der eine dann dominate Driver nicht, das Signal schnell genug hoch zu behommen - so ein Bus hat auch immer eine Kapazität, die so gering wie möglich gehalten werden sollte. Stichleitungen sollen vergleichsweise kurz gehalten werden, CAN ist da aber nicht sonderlich empfindlich. 
