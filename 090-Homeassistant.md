@@ -60,8 +60,8 @@ Ergibt:
  
 
 ## Beispielkonfigurationen
-Basieren auf dieser Vorlage: https://github.com/MyHomeMyData/iob.vis.vitocal250 Daten für Homeassistant. 
-* [Vitocal250](../homeautomation/homeassistant.txt)
+Basieren auf dieser Vorlage (ioBroker): https://github.com/MyHomeMyData/iob.vis.vitocal250 Daten für Homeassistant. 
+* [Vitocal250](../homeautomation/homeassistant/homeassistant_yaml.txt)
 
 Weitere Vorlagen könnten hier abgelegt werden.
 * VX3
