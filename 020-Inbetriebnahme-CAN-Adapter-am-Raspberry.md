@@ -126,8 +126,7 @@ ACHTUNG! Diese Anbindung ist bei einem isolierten, also Potential-freien CAN Int
 
 Es wird dringend empfohlen, den Adapter mit einer 3-Draht-Verbindung an ein Viessmann One-Base Gerät anzuschliessen und nicht an den ohne erkennbaren Ground ausgeführten zugekauften Energiezähler.
 
-![E380CA_Einbau_1](https://github.com/TheSmartGerman/open3e/assets/9676982/7bfd9d37-03bf-4d08-a8f6-52943eec45b1)
-
+![grafik](https://github.com/TheSmartGerman/open3e/assets/122479122/2be97792-2900-4832-a1c6-5b04a076b460)
 
 ## Vitocharge VX3
 
