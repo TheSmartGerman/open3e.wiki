@@ -129,7 +129,7 @@ Es wird dringend empfohlen, den Adapter mit einer 3-Draht-Verbindung an ein Vies
 ![E380CA_Einbau_1](https://github.com/TheSmartGerman/open3e/assets/9676982/7bfd9d37-03bf-4d08-a8f6-52943eec45b1)
 
 
-## Vitocal250
+## Vitocharge VX3
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/122479122/28fff713-9719-4f1c-a832-41b98864b39a)
 
