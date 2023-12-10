@@ -1,5 +1,7 @@
 # Welcome to the open3e wiki!
 
+- Bitte erste einmal die readme.md in der Code Sektion betrachten
+
 Inhalt es Wikis
 
 - [Inbetriebnamme CAN Interface](020-Inbetriebnahme-CAN-Adapter-am-Raspberry)
