@@ -161,6 +161,11 @@ Sollten 'Verständigungsprobleme' in der CAN Kommunikation auftreten, erhält ma
 
 `ip -details -statistics link show can0` 
 
+# CAN-Bus Leitung
+Auszug aus der Viessmann Planungsanleitung (6175107 DE 3/2023)
+
+![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/10b5ec52-cc94-4ed6-9d55-ce9e422ff081)
+
 # Verbindung mit Open3E
 Sollte soweit alles funktioniert haben, ist das CAN-Interface verfügbar. Wenn open3e schon installiert wurde, kann aus dem Open3E Ordner der Client gestartet werden
 
@@ -168,10 +173,6 @@ Sollte soweit alles funktioniert haben, ist das CAN-Interface verfügbar. Wenn o
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/3e869d36-caac-46ee-b431-caf4209a425d)
 
-# CAN-Bus Leitung
-Auszug aus der Viessmann Planungsanleitung (6175107 DE 3/2023)
-
-![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/10b5ec52-cc94-4ed6-9d55-ce9e422ff081)
 
 
 
