@@ -61,7 +61,9 @@ Ergibt:
 
 ## Beispielkonfigurationen
 Basieren auf dieser Vorlage (ioBroker): https://github.com/MyHomeMyData/iob.vis.vitocal250 Daten für Homeassistant. 
-* [Vitocal250](../open3e:homeassistant/homeautomation/homeassistant/mqtt_sensors.txt)
+* [Vitocal250](../homeautomation/homeassistant/mqtt_sensors.txt)
+direkter Link geht wohl nicht, habe hier aktuell einen branch aufgemacht:
+- open3e -> Branch:Homeassistant -> Homeautomation / Homeassistant
 
 Weitere Vorlagen könnten hier abgelegt werden.
 * VX3
