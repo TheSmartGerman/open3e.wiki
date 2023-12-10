@@ -161,7 +161,7 @@ Sollten 'Verständigungsprobleme' in der CAN Kommunikation auftreten, erhält ma
 
 `ip -details -statistics link show can0` 
 
-# CAN-Bus Leitung
+# CAN-Bus Leitung Spezifikation
 Auszug aus der Viessmann Planungsanleitung (6175107 DE 3/2023)
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/10b5ec52-cc94-4ed6-9d55-ce9e422ff081)
