@@ -148,6 +148,9 @@ Aus der "Montage- und Serviceanleitung für die Fachkraft" (6169469 DE 10/2021)
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/17abccaa-f390-4a72-bd4b-c8ebcbdac3af)
 
+![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/0510532b-5ab5-426f-aa1d-20c6505b0cf9)
+
+
 
 # CAN Bus - Aufbau, Terminierung
 
