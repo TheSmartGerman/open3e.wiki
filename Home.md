@@ -7,5 +7,5 @@ Inhalt es Wikis
 - [Umsetzungsbeispiele](040-Umsetzungsbeispiele)
 - [Viessmann Dokumente](050-Viessmann-Dokumente)
 - [Homeassistant Integration](090-Homeassistant)
-- [Sonstiges]()
+- [Über open3e hinaus](099-Über-openE3-hinaus-‐-Smart-Grid-Ready)
 
