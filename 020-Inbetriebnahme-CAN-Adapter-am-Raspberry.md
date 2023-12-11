@@ -122,7 +122,7 @@ Sollte es Probleme geben, kann der Status wie folgt abgefragt werden:
 # Geräteverbindung
 ## E380
 
-ACHTUNG! Diese Anbindung ist bei einem isolierten, also Potential-freien CAN Interface nicht empfehlenswert! Ein isolierter Adapter sollte tunlichst an ein Bezugs-Potential gebunden werden, damit die Signale nicht clipen. Bei CAN_HI/LO handelt es sich zwar um ein differentielles Signal, jedoch muss jeder Port bei üblichen Transceivern im Bereich -27..40V gegenüber CAN_GND liegen.   
+ACHTUNG! Diese Anbindung ist bei einem isolierten, also Potential-freien CAN Interface nicht empfehlenswert! Ein isolierter Adapter sollte tunlichst an ein Bezugs-Potential gebunden werden, damit die Signale nicht clipen. Bei CAN_HI/LO handelt es sich zwar um ein differentielles Signal, jedoch muss jeder Port bei üblichen Transceivern und ebenso bei dem ISO 1050 im Bereich -27..40V gegenüber CAN_GND liegen.
 
 Es wird dringend empfohlen, den Adapter mit einer 3-Draht-Verbindung an ein Viessmann One-Base Gerät anzuschliessen und nicht an den ohne erkennbaren Ground ausgeführten zugekauften Energiezähler.
 
