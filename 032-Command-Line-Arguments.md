@@ -13,6 +13,9 @@ Es muss genau eine Kommunikations-Schnittstelle angegeben werden, über die Open
 ## zyklisches Lesen per Kommandozeile
 ### -t | --timestep
 
+## Lesen aller Datenpunkte
+### -a |--scanall
+
 ## Raw Modus, Ausgabeformate, Verbose Information
 ### -raw | --raw
 
@@ -31,6 +34,10 @@ Es muss genau eine Kommunikations-Schnittstelle angegeben werden, über die Open
 ### -l | --listen
 
 ## ECU (Electronic Control Unit - Steuergerät)
+Ein Viessmann One-Base (E3 Generation) System beinhaltet gewöhnlich mehrere ECUs. Die folgenden Parameter dienen dazu, Open3E Informationen zu dem System an die Hand zu geben. 
+
+Grundsätzlich ist es nicht notwendig, auch nur einen der folgenden Parameter anzugeben. In diesem Fall arbeitet Open3E mit dem kompletten Informationssatz aus Open3Edatapoints.py auf die Adresse der MCU (Main Control Unit - Führungsgerät) 0x680. In diesem Fall ist von einem --scanall abzusehen, weil im Zuge eins solchen früher oder später versucht wird, einen Datenpunkt auszulesen, der bei der angesprochenen ECU nicht existiert. Gewöhnlich steigt Open3E dann mit der Fehlermeldung 'Conditions not correct - 22h' aus und muss neu gestartet werden.
+ 
 ### -dev | --device
 
 ### -tx | --ecuaddr
