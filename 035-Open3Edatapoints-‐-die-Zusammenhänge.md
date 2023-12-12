@@ -26,7 +26,7 @@ Jörg hat die treffende Bezeichnung 'Overlay' für die datapoints_6yz kreiert:
 Die 6yz Tabelle wird über die generelle datapoints drüber gelegt,
 
     da wo in der 6yz nix steht, ist auch nix.
-    da wo in der 6yz None steht, schimmert der Eintrag aus der generellen datapoints durch,
+    da wo in der 6yz None steht, scheint der Eintrag aus der generellen datapoints durch,
     da wo in der 6yz etwas Explizites steht, gilt das Expizite.
 
 Wenn etwas Explizites da steht, kann das zwei Gründe haben:.
