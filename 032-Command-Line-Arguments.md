@@ -17,7 +17,17 @@ Diese Option überschreibt die Angabe eines CAN Interfaces, wenn `-d` angegeben 
 
 ## Lesen & Schreiben per Kommandozeile
 ### -r | --read
+Mit diesem Argument zeigt man Open3E an, dass Datenpunkte ausgelesen werden sollen. Hierzu wird die Nummer des Datenpunktes - der Data Identifier (DID) hinter dem -r angegeben. Soll die BusIdentification des Führungsgerätes gelesen werden, schreibt man 
 
+`-r 256`
+
+Es können mehrere zu lesende Datenpunkte mit Komma getrennt benannt werden. Möchte man ein paar DTC Listen auslesen, lautet die Angabe bsw.
+
+`-r 257,258,259,260`
+
+Soll von einem anderen als dem Führungsgerät (bzw. von einer von der Default ECU Adresse abweichenden Adresse) gelesen werden, so muss diese Adresse per Punkt getrennt vorangestellt werden, bsw. 
+
+`-r 0x68C.256` oder gleichbedeutend `-r 1676.256`
 
 ### -w | --write
 
