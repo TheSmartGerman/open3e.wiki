@@ -9,7 +9,7 @@ Bei Benutzung eines CAN Adapters wird hier der Name des CAN Device angegeben, ge
 Seit neuesten ist 'can0' als Default programmiert, man kann es also komplett weg lassen, wenn man den Interface-Kanal 'can0' verwendet. 
 
 ### -d | --doip
-dieses Argument muss angegeben werden, wenn statt eines CAN Adapters eine Verbindung per Access Point Modus des E3 Gerätes hergestellt werden soll. In diesem Fall ist die entsprechende IP Adresse anzugeben, also bsw.
+Dieses Argument muss angegeben werden, wenn statt eines CAN Adapters eine Verbindung per Access Point Modus des E3 Gerätes hergestellt werden soll. In diesem Fall ist die entsprechende IP Adresse anzugeben, also bsw.
 
 `-d 192.168.12.34`
 
@@ -30,8 +30,27 @@ Soll von einem anderen als dem Führungsgerät (bzw. von einer von der Default E
 `-r 0x68C.256` oder gleichbedeutend `-r 1676.256`
 
 ### -w | --write
+Mit diesem Argument wird Open3e angewiesen, einen Wert auf einen Datenpunkt zu schreiben. Bislang müssen hierbei hexadezimale Raw-Werte verwendet werden, es muss also gleichzeitig die Option `-raw` gesetzt sein. Soll der DomesticHotWaterTemperatureSetpoint (DID 396) auf 47degC geschrieben werden, lautet das Kommandozeilenargument hierfür
+
+`-raw -w 396=D601`
+
+Der DID 396 ist ein 16bit Integer Wert in 1/10degC (scale=10): 47,0degC -> 470 -> 0x01D6 
+Das ganze ist dann auch noch lsb..msb, also muss der Wert D601 geschrieben werden.
+
+Noch komplizierter wird es bei komplexen Datenpunkten, also bei DIDs, die mehr als nur einen Wert beinhalten. Hier muss zunächst der Wert ausgelesen werden, dann die beiden hinteren Bytes angepasst und der geänderte Wert dann geschrieben werden.
+
+DID 2855, MixerOneCircuitFrostProtectionConfiguration, enthält zunächst ein Byte (wahrscheinlich ein Modus) und dahinter die Temperaturgrenze zur Pumpenansteuerung, die wieder wie oben aufgebaut ist, als 1/10degC. Per Default steht die Grenze auf +3degC, man wird also wahrscheinlich 011E00 auslesen.
+ 
+-9.0degC -> -90 -> 0xFFA6 -> A6FF lsb..msb
+
+Das erste Byte wird unverändert übernommen, damit ergibt sich dann das Kommando zum Schreiben der Frostschutzgrenze auf -9degC
+
+-raw -r 2855=01A6FF 
+
+Es kann immer nur ein Datenpunkt pro Aufruf geschrieben werden. Schreiben kann nicht zusammen mit einer anderen Funktion (Lesen, MQTT Listen) verwendet werden. 
 
 ### komplexe Adressierung
+
 
 ## zyklisches Lesen per Kommandozeile
 ### -t | --timestep
