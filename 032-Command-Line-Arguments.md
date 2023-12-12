@@ -46,11 +46,18 @@ Grundsätzlich ist es nicht notwendig, auch nur einen der folgenden Parameter an
 
 ### -cnfg | --config
 
+### Die Konfigurationsdatei
+
 ## Kommandozeilen-Parameter in Datei 
 ### @argsfile
 
 # Kommandozeilen-Argumente von Open3E_depictSystem.py
+## Kommunikations-Schnittstelle
+### -c | --can
 
+### -d | --doip
 
+## Schreiben der Snapshot Daten-Dateien 
+### -s | --simul
 
 
