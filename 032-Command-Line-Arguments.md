@@ -122,5 +122,6 @@ Wer das Entwickeln von Open3E unterstützen möchte, setzt diesen Schalter und s
 
 Bitte erfragt zu dem Zweck eine eMail Adressen oder schickt uns einen Link auf eine nicht-öffentliche Downloadquelle.  
 
-Das Setzen des Schalters erfolgt durch einfaches Aufführen in der Kommnadozeile.
+Das Setzen des Schalters erfolgt durch einfaches Aufführen in der Kommandozeile.
 
+`python3 Open3E_depictSystem.py -s`
