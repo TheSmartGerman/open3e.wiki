@@ -2,11 +2,11 @@
 ## Kommunikations-Schnittstelle
 Es muss genau eine Kommunikations-Schnittstelle angegeben werden, über die Open3E Daten überträgt
 ### -c | --can
-Bei Benutzung eines CAN Adapters wird hier der Name des CAN Device angegeben, gewöhnlich 'can0', so das Interface nicht vorher umbenannt wurde. Also z.B.
+Bei Benutzung eines CAN Adapters wird hier der Name des CAN Device angegeben, so wie er von ifconfig ausgegeben wird. Gewöhnlich ist das 'can0', so das Interface nicht vorher umbenannt wurde. Also z.B.
 
 `-c can0`
 
-Seit neuesten ist 'can0' als Default programmiert, man kann es also komplett weg lassen, wenn man den Interface-Kanal 'can0' verwendet. 
+Seit neuestem ist 'can0' als Default programmiert, man kann es also komplett weg lassen, wenn man den Interface-Kanal 'can0' verwendet. 
 
 ### -d | --doip
 Dieses Argument muss angegeben werden, wenn statt eines CAN Adapters eine Verbindung per Access Point Modus des E3 Gerätes hergestellt werden soll. In diesem Fall ist die entsprechende IP Adresse anzugeben, also bsw.
@@ -37,20 +37,36 @@ Mit diesem Argument wird Open3e angewiesen, einen Wert auf einen Datenpunkt zu s
 Der DID 396 ist ein 16bit Integer Wert in 1/10degC (scale=10): 47,0degC -> 470 -> 0x01D6 
 Das ganze ist dann auch noch lsb..msb, also muss der Wert D601 geschrieben werden.
 
-Noch komplizierter wird es bei komplexen Datenpunkten, also bei DIDs, die mehr als nur einen Wert beinhalten. Hier muss zunächst der Wert ausgelesen werden, dann die beiden hinteren Bytes angepasst und der geänderte Wert dann geschrieben werden.
+Noch komplizierter wird es bei komplexen Datenpunkten, also bei DIDs, die mehr als nur einen Wert beinhalten. Hier muss zunächst der Wert ausgelesen werden, dann die zu ändernden Bytes angepasst und der geänderte Wert dann komplett geschrieben werden.
 
-DID 2855, MixerOneCircuitFrostProtectionConfiguration, enthält zunächst ein Byte (wahrscheinlich ein Modus) und dahinter die Temperaturgrenze zur Pumpenansteuerung, die wieder wie oben aufgebaut ist, als 1/10degC. Per Default steht die Grenze auf +3degC, man wird also wahrscheinlich 011E00 auslesen.
+DID 2855, MixerOneCircuitFrostProtectionConfiguration, enthält zunächst ein Byte (wahrscheinlich ein Modus) und dahinter die Temperaturgrenze zur Pumpenansteuerung, die wieder wie oben aufgebaut ist, als 1/10degC 2-Byte Int Wert. Per Default steht die Grenze auf +3degC, man wird also wahrscheinlich 011E00 auslesen.
  
 -9.0degC -> -90 -> 0xFFA6 -> A6FF lsb..msb
 
 Das erste Byte wird unverändert übernommen, damit ergibt sich dann das Kommando zum Schreiben der Frostschutzgrenze auf -9degC
 
--raw -r 2855=01A6FF 
+`-raw -w 2855=01A6FF`
+
+Soll auf eine andere als die Default-ECU Adresse geschrieben werden, so muss diese durch Punkt getrennt dem DID vorangestellt werden:
+
+`-raw -w 0x6A1.927=02`
 
 Es kann immer nur ein Datenpunkt pro Aufruf geschrieben werden. Schreiben kann nicht zusammen mit einer anderen Funktion (Lesen, MQTT Listen) verwendet werden. 
 
 ### komplexe Adressierung
 
+Wenn eine andere als die Default ECU Adresse angesprochen werden soll, so muss diese, wie oben bereits erwähnt, mittels eines Punktes getrennt dem DID vorangestellt werden. Hexadezimale und dezimale Schreibweise der ECU Adresse ist möglich
+
+`0x68C.256` oder gleichbedeutend `1676.256`
+
+Es kann auch eine Liste von DIDs von einer (non-default) ECU Adresse gelesen werden:
+
+`-r 0x68C.[257,259,261]`
+
+Die komplexen Adressierungen können auch kombiniert werden:
+
+`-r 256,257,396,0x68C.[257,259,261],1697.327`
+ 
 
 ## zyklisches Lesen per Kommandozeile
 ### -t | --timestep
