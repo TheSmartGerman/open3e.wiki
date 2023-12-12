@@ -109,11 +109,18 @@ Grundsätzlich ist es nicht notwendig, auch nur einen der folgenden Parameter an
 
 # Kommandozeilen-Argumente von Open3E_depictSystem.py
 ## Kommunikations-Schnittstelle
-### -c | --can
-
-### -d | --doip
+### -c | --can ,  -d | --doip
+Die Funktion der Kommandozeilen-Argumente zur Bestimmung der Kommunikations-Schnittstelle ist identisch mit der beim Open3EClient.
 
 ## Schreiben der Snapshot Daten-Dateien 
 ### -s | --simul
+Durch das Setzen dieser Option wird das Schreiben der sowieso ausgelesenen Daten in die Dateien virtdata_6yz.txt aktiviert. Diese Dateien ermöglichen, die [virtualE3](https://github.com/philippoo66/vitualE3) mit einem realen Datensatz (Snapshot) zu erfüllen. Dies ist zu unterschidlichen Simulations- und Zwecken der Erkenntnisgewinnung nützlich.
 
+Wer das Entwickeln von Open3E unterstützen möchte, setzt diesen Schalter und sendet den gesamten Datensatz, bestehend aus den Dateien devices.json, Open3Edatapoints_6**.py und virtdata_6**.txt sowie einer kurzen Beschreibung des Systems (verbaute Komponenten, Busverbindungen), an die Entwickler. 
+
+**ACHTUNG**: Ladet die Dateien, speziell die virtdata_*.txt NICHT irgendwo öffentlich zugänglich hoch, da die Dateien ggf. Angaben wie Seriennummern, SSIDs und weitere persönliche oder der DSGVO unterliegende Daten enthalten/können.
+
+Bitte erfragt zu dem Zweck eine eMail Adressen oder schickt uns einen Link auf eine nicht-öffentliche Downloadquelle.  
+
+Das Setzen des Schalters erfolgt durch einfaches Aufführen in der Kommnadozeile.
 
