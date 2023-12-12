@@ -2,11 +2,22 @@
 ## Kommunikations-Schnittstelle
 Es muss genau eine Kommunikations-Schnittstelle angegeben werden, über die Open3E Daten überträgt
 ### -c | --can
+Bei Benutzung eines CAN Adapters wird hier der Name des CAN Device angegeben, gewöhnlich 'can0', so das Interface nicht vorher umbenannt wurde. Also z.B.
+
+`-c can0`
+
+Seit neuesten ist 'can0' als Default programmiert, man kann es also komplett weg lassen, wenn man den Interface-Kanal 'can0' verwendet. 
 
 ### -d | --doip
+dieses Argument muss angegeben werden, wenn statt eines CAN Adapters eine Verbindung per Access Point Modus des E3 Gerätes hergestellt werden soll. In diesem Fall ist die entsprechende IP Adresse anzugeben, also bsw.
+
+`-d 192.168.12.34`
+
+Diese Option überschreibt die Angabe eines CAN Interfaces, wenn `-d` angegeben wurde, wird auf jeden Fall versucht, eine DoIP Verbindug herzustellen.
 
 ## Lesen & Schreiben per Kommandozeile
 ### -r | --read
+
 
 ### -w | --write
 
