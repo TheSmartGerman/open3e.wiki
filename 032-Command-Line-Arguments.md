@@ -114,7 +114,7 @@ Die Funktion der Kommandozeilen-Argumente zur Bestimmung der Kommunikations-Schn
 
 ## Schreiben der Snapshot Daten-Dateien 
 ### -s | --simul
-Durch das Setzen dieser Option wird das Schreiben der sowieso ausgelesenen Daten in die Dateien virtdata_6yz.txt aktiviert. Diese Dateien ermöglichen, die [virtualE3](https://github.com/philippoo66/vitualE3) mit einem realen Datensatz (Snapshot) zu erfüllen. Dies ist zu unterschidlichen Simulations- und Zwecken der Erkenntnisgewinnung nützlich.
+Durch das Setzen dieser Option wird das Schreiben der sowieso ausgelesenen Daten in die Dateien virtdata_6yz.txt aktiviert. Diese Dateien ermöglichen, die [virtualE3](https://github.com/philippoo66/vitualE3) mit einem realen Datensatz (Snapshot) zu erfüllen. Dies ist zu unterschiedlichen Simulations- und weiteren Zwecken der Erkenntnisgewinnung nützlich.
 
 Wer das Entwickeln von Open3E unterstützen möchte, setzt diesen Schalter und sendet den gesamten Datensatz, bestehend aus den Dateien devices.json, Open3Edatapoints_6**.py und virtdata_6**.txt sowie einer kurzen Beschreibung des Systems (verbaute Komponenten, Busverbindungen), an die Entwickler. 
 
