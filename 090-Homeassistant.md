@@ -57,7 +57,9 @@ Ergibt:
 
 ![Stefan_Ge_0-1702142209325](https://github.com/TheSmartGerman/open3e/assets/9676982/4f18f1a0-3a80-4b56-aaa7-ef2b841f1420)
 
+
 ## Homeassistant Thermostat anlegen
+
 
 ## Homeassistant Water_Heater Entity anlegen (Entity/Card/Service)
 
