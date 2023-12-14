@@ -59,9 +59,44 @@ Ergibt:
 
 ## Homeassistant Thermostat anlegen
 
-## Homeassistant Werte schreiben
+## Homeassistant Water_Heater Entity anlegen (Entity/Card/Service)
 
- 
+Beispielkonfiguration in der configuration.yaml für eine Vitodens 300-W für die MQTT Water_Heater Integration bzw. Entity/Card, sowie den Water Heater Service:
+```
+mqtt:
+  water_heater:
+    - name: "Heizung_Wasserboiler"
+      unique_id: "Heizung_Wasserboiler"
+      modes:
+        - "off"
+        - "gas"
+      mode_state_topic: "open3e/DomesticHotWaterOperationState/State"
+      mode_state_template: "{{'off' if value_json == 0 else 'gas'}}"
+      mode_command_topic: "open3e/cmnd"
+      mode_command_template: >
+        {% set values = { 'gas':'0101', 'off':'0000'} %}
+        {% set cmd = {'mode': 'write-raw', 'data':[[531, values[value]]]} %}
+        {{ cmd | to_json }}
+      payload_on: "1"
+      payload_off: "0"
+      power_command_topic: "open3e/cmnd"
+      power_command_template: >
+        {% set values = { '1':'0101', '0':'0000'} %}
+        {% set cmd = {'mode': 'write-raw', 'data':[[531, values[value]]]} %}
+        {{ cmd | to_json }}
+      temperature_state_topic: "open3e/DomesticHotWaterTemperatureSetpoint"
+      temperature_command_topic: "open3e/cmnd"
+      temperature_command_template: >
+        {% set cmd = {'mode': 'write', 'data':[[396, value]]} %}
+        {{ cmd | to_json }}
+      current_temperature_topic: "open3e/DomesticHotWaterSensor/Actual"
+      precision: 0.1
+      max_temp: 60
+      min_temp: 10
+      temperature_unit: "C"
+```
+
+## Homeassistant Werte schreiben 
 
 ## Beispielkonfigurationen
 Basieren auf dieser Vorlage (ioBroker): https://github.com/MyHomeMyData/iob.vis.vitocal250 Daten für Homeassistant. 
