@@ -356,7 +356,85 @@ mode: single
 
 Alternativ und wenn die weiter obenstehende MQTT Climate Integration vorher konfiguriert wurde, kann natürlich auch der Service Climate verwendet werden, wie folgt:
 
-(Beispiel folgt...) 
+```
+alias: Heizkreis 1 Mon-Don
+description: ""
+trigger:
+  - platform: time
+    at: "05:00:00"
+    id: Komfort
+  - platform: time
+    at: "09:00:00"
+    id: Normal
+  - platform: time
+    at: "12:30:00"
+    id: Komfort
+  - platform: time
+    at: "19:30:00"
+    id: Normal
+  - platform: time
+    at: "22:00:00"
+    id: Ausschalten
+condition:
+  - condition: state
+    entity_id: input_boolean.automatik_heizung
+    state: "on"
+  - condition: time
+    before: "00:00:00"
+    weekday:
+      - mon
+      - tue
+      - wed
+      - thu
+    after: "00:00:00"
+action:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: Normal
+        sequence:
+          - service: climate.set_temperature
+            target:
+              entity_id: climate.heizung_heizkorper
+            data:
+              temperature: 18
+          - delay:
+              hours: 0
+              minutes: 0
+              seconds: 5
+              milliseconds: 0
+          - service: climate.turn_on
+            target:
+              entity_id: climate.heizung_heizkorper
+            data: {}
+      - conditions:
+          - condition: trigger
+            id: Komfort
+        sequence:
+          - service: climate.set_temperature
+            target:
+              entity_id: climate.heizung_heizkorper
+            data:
+              temperature: 20
+          - delay:
+              hours: 0
+              minutes: 0
+              seconds: 5
+              milliseconds: 0
+          - service: climate.turn_on
+            target:
+              entity_id: climate.heizung_heizkorper
+            data: {}
+      - conditions:
+          - condition: trigger
+            id: Ausschalten
+        sequence:
+          - service: climate.turn_off
+            target:
+              entity_id: climate.heizung_heizkorper
+            data: {}
+mode: single
+```
 
 ## Beispielkonfigurationen
 Basieren auf dieser Vorlage (ioBroker): https://github.com/MyHomeMyData/iob.vis.vitocal250 Daten für Homeassistant. 
