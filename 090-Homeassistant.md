@@ -185,6 +185,82 @@ mqtt:
       temperature_unit: "C"
 ```
 
+## Homeassistant Sensoren anlegen unter einem Device
+
+Beispielkonfiguration in der configuration.yaml für einige Sensoren einer Vitodens 300-W, so dass diese zu einem MQTT Device "Heizung" zugeordnet werden:
+
+```
+mqtt:
+  sensor:
+    - name: Aussentemperatur
+      unique_id: "Heizung_Aussentemperatur"
+      device:
+        name: Heizung
+        identifiers: "S/N: 7690297906125111"
+        manufacturer: "Viessmann"
+        model: "Vitodens 300-W"
+      state_topic: "open3e/OutsideTemperatureSensor/Actual"
+      unit_of_measurement: "°C"
+      state_class: measurement
+      device_class: temperature
+    - name: Brennermodulation
+      unique_id: "Heizung_Brennermodulation"
+      device:
+        name: Heizung
+        identifiers: "S/N: 7690297906125111"
+        manufacturer: "Viessmann"
+        model: "Vitodens 300-W"
+      state_topic: "open3e/ModulationCurrentValue"
+      unit_of_measurement: "%"
+#      state_class: measurement
+      device_class: power_factor
+    - name: Vorlauf Heizkörper
+      unique_id: "Heizung_Vorlauf_Heizkoerper"
+      device:
+        name: Heizung
+        identifiers: "S/N: 7690297906125111"
+        manufacturer: "Viessmann"
+        model: "Vitodens 300-W"
+      state_topic: "open3e/MixerOneCircuitFlowTemperatureSensor/Actual"
+      unit_of_measurement: "°C"
+      state_class: measurement
+      device_class: temperature
+    - name: Vorlauf Fussbodenheizung
+      unique_id: "Heizung_Vorlauf_Fussbodenheizung"
+      device:
+        name: Heizung
+        identifiers: "S/N: 7690297906125111"
+        manufacturer: "Viessmann"
+        model: "Vitodens 300-W"
+      state_topic: "open3e/MixerTwoCircuitFlowTemperatureSensor/Actual"
+      unit_of_measurement: "°C"
+      state_class: measurement
+      device_class: temperature
+    - name: Anlagendruck
+      unique_id: "Heizung_Anlagendruck"
+      device:
+        name: Heizung
+        identifiers: "S/N: 7690297906125111"
+        manufacturer: "Viessmann"
+        model: "Vitodens 300-W"
+      state_topic: "open3e/WaterPressureSensor/Actual"
+      unit_of_measurement: "bar"
+      state_class: measurement
+      device_class: pressure
+  binary_sensor:
+    - name: Brennerstatus
+      unique_id: "Heizung_Brennerstatus"
+      device:
+        name: Heizung
+        identifiers: "S/N: 7690297906125111"
+        manufacturer: "Viessmann"
+        model: "Vitodens 300-W"
+      state_topic: "open3e/Flame"
+      payload_on: 1.0
+      payload_off: 0.0
+#      unit_of_measurement: "°C"
+```
+
 ## Homeassistant Werte schreiben 
 
 ## Beispielkonfigurationen
