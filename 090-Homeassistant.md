@@ -140,6 +140,11 @@ mqtt:
       min_temp: 3
       temperature_unit: "C"
 ```
+Beispiel Device mit Climate, Water Heater und Sensoren:
+
+![image](https://github.com/TheSmartGerman/open3e/assets/93849564/8977c796-d4b6-4db2-90fe-c457291e49cd)
+
+![image](https://github.com/TheSmartGerman/open3e/assets/93849564/dedb77d9-ac4c-4024-bb6b-e0d50a7ac9b4)
 
 ## Homeassistant Water_Heater Entity anlegen (für Device, Entity, Card, Service)
 
@@ -184,6 +189,10 @@ mqtt:
       min_temp: 10
       temperature_unit: "C"
 ```
+So sieht die Card aus (kein HA Default-Template, deshalb andere Farben/Background): 
+
+![image](https://github.com/TheSmartGerman/open3e/assets/93849564/8b577ea4-3929-4a1b-9cff-2acc756eb204)
+
 
 ## Homeassistant Sensoren anlegen
 
@@ -260,6 +269,11 @@ mqtt:
       payload_off: 0.0
 #      unit_of_measurement: "°C"
 ```
+
+So sieht das dann als Entities-card aus, inklusive der weiter oben angelegten Climate und Water_Heater MQTT Konfiguration:
+
+![image](https://github.com/TheSmartGerman/open3e/assets/93849564/a7841b3d-aa14-41dc-bf95-9ed43624ff01)
+
 
 ## Homeassistant Werte schreiben 
 
