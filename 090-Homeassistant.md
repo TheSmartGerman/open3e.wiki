@@ -277,6 +277,85 @@ So sieht das dann als Entities-card aus, inklusive der weiter oben angelegten Cl
 
 ## Homeassistant Werte schreiben 
 
+Beispiel-Automation welche zu bestimmten Wochentagen und Uhrzeiten die Soll-Temperaturen schreibt, unter Verwendung des HA Services "MQTT Publish". 
+
+```
+alias: Heizkreis 2 Mo-Do
+description: ""
+trigger:
+  - platform: time
+    at: "04:00:00"
+    id: Komfort
+  - platform: time
+    at: "10:00:00"
+    id: Normal
+  - platform: time
+    at: "16:00:00"
+    id: Komfort
+  - platform: time
+    at: "22:00:00"
+    id: Ausschalten
+condition:
+  - condition: state
+    entity_id: input_boolean.automatik_heizung
+    state: "on"
+  - condition: time
+    before: "00:00:00"
+    weekday:
+      - mon
+      - tue
+      - wed
+      - thu
+    after: "00:00:00"
+action:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: Normal
+        sequence:
+          - service: mqtt.publish
+            data:
+              topic: open3e/cmnd
+              payload: "{\"mode\": \"write-raw\", \"data\":[[426,\"c800c800c80000003c\"]]}"
+          - delay:
+              hours: 0
+              minutes: 0
+              seconds: 5
+              milliseconds: 0
+          - service: mqtt.publish
+            data:
+              topic: open3e/cmnd
+              payload: "{\"mode\": \"write-raw\", \"data\":[[1416,\"0102\"]]}"
+      - conditions:
+          - condition: trigger
+            id: Komfort
+        sequence:
+          - service: mqtt.publish
+            data:
+              topic: open3e/cmnd
+              payload: "{\"mode\": \"write-raw\", \"data\":[[426,\"b400dc00b40000003c\"]]}"
+          - delay:
+              hours: 0
+              minutes: 0
+              seconds: 5
+              milliseconds: 0
+          - service: mqtt.publish
+            data:
+              topic: open3e/cmnd
+              payload: "{\"mode\": \"write-raw\", \"data\":[[1416,\"0102\"]]}"
+      - conditions:
+          - condition: trigger
+            id: Ausschalten
+        sequence:
+          - service: mqtt.publish
+            data:
+              topic: open3e/cmnd
+              payload: "{\"mode\": \"write-raw\", \"data\":[[1416,\"0005\"]]}"
+mode: single
+```
+
+Alternativ und wenn obenstehende Climate Integration Konfiguriert wurde, kann natürlich auch der Service Climate verwendet werden. 
+
 ## Beispielkonfigurationen
 Basieren auf dieser Vorlage (ioBroker): https://github.com/MyHomeMyData/iob.vis.vitocal250 Daten für Homeassistant. 
 * [Vitocal250](../homeautomation/homeassistant/mqtt_sensors.txt)
