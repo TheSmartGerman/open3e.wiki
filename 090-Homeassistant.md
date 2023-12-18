@@ -58,7 +58,7 @@ Ergibt:
 ![Stefan_Ge_0-1702142209325](https://github.com/TheSmartGerman/open3e/assets/9676982/4f18f1a0-3a80-4b56-aaa7-ef2b841f1420)
 
 
-## Homeassistant Thermostat anlegen
+## Homeassistant Thermostat anlegen (für Device, Entity, Card, Service)
 
 Beispielkonfiguration in der configuration.yaml für eine Vitodens 300-W für die MQTT HVAC/Climate Integration bzw. Entity/Card, sowie die entsprechenden Climate Services, inklusive Zuordnung zu einem Device:
 
@@ -141,7 +141,7 @@ mqtt:
       temperature_unit: "C"
 ```
 
-## Homeassistant Water_Heater Entity anlegen (Entity/Card/Service)
+## Homeassistant Water_Heater Entity anlegen (für Device, Entity, Card, Service)
 
 Beispielkonfiguration in der configuration.yaml für eine Vitodens 300-W für die MQTT Water_Heater Integration bzw. Entity/Card, sowie den Water Heater Service, inklusive Zuordnung zu einem Device in HA:
 ```
@@ -185,7 +185,7 @@ mqtt:
       temperature_unit: "C"
 ```
 
-## Homeassistant Sensoren anlegen unter einem Device
+## Homeassistant Sensoren anlegen
 
 Beispielkonfiguration in der configuration.yaml für einige Sensoren einer Vitodens 300-W, so dass diese zu einem MQTT Device "Heizung" zugeordnet werden:
 
