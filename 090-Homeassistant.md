@@ -354,7 +354,9 @@ action:
 mode: single
 ```
 
-Alternativ und wenn obenstehende Climate Integration Konfiguriert wurde, kann natürlich auch der Service Climate verwendet werden. 
+Alternativ und wenn die weiter obenstehende MQTT Climate Integration vorher konfiguriert wurde, kann natürlich auch der Service Climate verwendet werden, wie folgt:
+
+(Beispiel folgt...) 
 
 ## Beispielkonfigurationen
 Basieren auf dieser Vorlage (ioBroker): https://github.com/MyHomeMyData/iob.vis.vitocal250 Daten für Homeassistant. 
