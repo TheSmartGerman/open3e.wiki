@@ -278,6 +278,7 @@ So sieht das dann als Entities-card aus, inklusive der weiter oben angelegten Cl
 ## Homeassistant Werte schreiben 
 
 Beispiel-Automation welche zu bestimmten Wochentagen und Uhrzeiten die Soll-Temperaturen schreibt, unter Verwendung des HA Services "MQTT Publish". 
+_Hierbei ist es nicht notwendig, obenstehende MQTT HVAC/Climate Konfiguration vorzunehmen (wenn man diese aber vorgenommen hat, dann siehe weiter unten ein einfacheres Beispiel über den Service "Climate")._
 
 ```
 alias: Heizkreis 2 Mo-Do
