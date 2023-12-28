@@ -5,7 +5,7 @@ eine ganz kurze 'Zusammenfassung':
 **CAN 2.0** (Bosch) realisiert die beiden untersten Schichten des Osi Modells - die pyhsikalische Schicht (die 2/3 Drähte und die Sache mit dominantem und rezessivem 'Signal') und den Data Link Layer. Zweiteres ist das, was candump auswirft - diese **Frames mit COB-ID und den 8 Datenbytes** (es steckt noch etwas mehr drin, aber das ist für uns nicht soo relevant, das ist mehr zum Funktionieren des Data Links).
  
 **UDS on CAN, ISO-TP**: Auf den beiden Schichten CAN 2.0 kommen sog. higher-layer Protokolle zum Tragen. Das sind 'Vereinbarungen', wie die 8 Datenbytes und die COB-ID benutzt werden.
-**ISO-TP** (Transport Protokoll, 'DoCAN' in der Grafik unten) bildet die verwendete Form zum Übertragen von eben mehr als 8 Bytes (und auch für kurze Daten).
+**ISO-TP** (Transport Protokoll, 'DoCAN' in der Grafik unten) bildet die verwendete Form zum Übertragen von mehr als 8 Bytes (und auch für kurze Daten).
 **UDS** (Unified Diagnostic Services) setzt wiederum auf ISO-TP auf und definiert darin sog. 'Services' wie Read or Write Data by Identifier (DID - Data Identifier).
  
 Der ganze Kram kommt nach wie vor aus der Kommunikation in und mit Kraftfahrzeugen, und Viessman hat das einfach für seine One Base / E3 Geräte übernommen/adaptiert.
