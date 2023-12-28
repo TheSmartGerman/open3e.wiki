@@ -9,11 +9,15 @@ eine ganz kurze 'Zusammenfassung':
 Auf den beiden Schichten CAN 2.0 kommen sog. higher-layer Protokolle zum Tragen. Das sind 'Vereinbarungen', wie die 8 Datenbytes und die COB-ID benutzt werden.
 **ISO-TP** (Transport Protokoll, 'DoCAN' in der Grafik unten) bildet die verwendete Form zum Übertragen von mehr als 8 Bytes (und auch für kurze Daten).
 **UDS** (Unified Diagnostic Services) setzt wiederum auf ISO-TP auf und definiert darin sog. 'Services' wie Read or Write Data by Identifier (DID - Data Identifier).
+
+### DoIP
+**DoIP** (Diagnostics over Internet Protocol) ersetzt im 'WLAN Access Point Modus' (und auch bei der Viessmann-Server Kommunikation) den CAN Bus und ISO-TP, funktioniert 'nach oben' aber 'genauso'. Also kann auch da drauf UDS laufen und das tut es ja auch.
  
 Der ganze Kram kommt nach wie vor aus der Kommunikation in und mit Kraftfahrzeugen, und Viessman hat das einfach für seine One Base / E3 Geräte übernommen/adaptiert.
  
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/122479122/195b6297-d361-49fe-ae23-401bae7247bb)
-(Quelle: https://www.csselectronics.com/pages/uds-protocol-tutorial-unified-diagnostic-services)
+
+_(Quelle: https://www.csselectronics.com/pages/uds-protocol-tutorial-unified-diagnostic-services)_
 
 ### Open3E
 **Open3E** benutzt die udsoncan Python Bibliothek von [Pier-Yves Lessard](https://github.com/pylessard) und darin implizit auch seine isotp Library (das was uns die ganzen Timeout Probleme beschert...), um damit mit den Viessmann Geräten zu kommunizieren, die eben UDS implementiert haben.
@@ -26,5 +30,3 @@ Leider hat Viessman diese Kodierung nicht durchgängig gemacht, sondern machmal 
  
 Zusätzlich dienen die datapoints Dateien dazu, die in einem Gerät vorhandenen Datenpunkte aufzuzählen, damit es bei einem ReadAll (--scanall) nicht zu einem Fehler kommt, weil ein Datenpunkt nicht gelesen werden kann, weil er nicht da ist.
 
-### DoIP
-**DoIP** (Diagnostics over Internet Protocol) ersetzt im 'WLAN Access Point Modus' (und auch bei der Viessmann-Server Kommunikation) den CAN Bus und ISO-TP, funktioniert 'nach oben' aber 'genauso'. Also kann auch da drauf UDS laufen und das tut es ja auch.
