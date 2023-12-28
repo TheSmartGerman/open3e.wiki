@@ -1,10 +1,12 @@
 eine ganz kurze 'Zusammenfassung':
- 
+
+### CAN Bus
 **CAN Bus** (Controller Area Network) ist ein ziemlich genialer Bus zur Kommunikation zwischen allen möglichen "Geräten". Er wurde 1983 von Bosch entwickelt vornehmlich zum Einsatz in Kraftfahrzeugen, wo er auch heute noch Standard ist (langsam hält da auch Ethernet Einzug). Er ist sehr robust (gegen Störungen uns so) und er ist ein Multi-Master System. Jeder darf was sagen, je niedriger die COB-ID (bei uns meist dieses 680/690h und so), desto höher die Priorität, falls grad mehrere was sagen wollen.
  
 **CAN 2.0** (Bosch) realisiert die beiden untersten Schichten des Osi Modells - die pyhsikalische Schicht (die 2/3 Drähte und die Sache mit dominantem und rezessivem 'Signal') und den Data Link Layer. Zweiteres ist das, was candump auswirft - diese **Frames mit COB-ID und den 8 Datenbytes** (es steckt noch etwas mehr drin, aber das ist für uns nicht soo relevant, das ist mehr zum Funktionieren des Data Links).
  
-**UDS on CAN, ISO-TP**: Auf den beiden Schichten CAN 2.0 kommen sog. higher-layer Protokolle zum Tragen. Das sind 'Vereinbarungen', wie die 8 Datenbytes und die COB-ID benutzt werden.
+### UDS on CAN, ISO-TP 
+Auf den beiden Schichten CAN 2.0 kommen sog. higher-layer Protokolle zum Tragen. Das sind 'Vereinbarungen', wie die 8 Datenbytes und die COB-ID benutzt werden.
 **ISO-TP** (Transport Protokoll, 'DoCAN' in der Grafik unten) bildet die verwendete Form zum Übertragen von mehr als 8 Bytes (und auch für kurze Daten).
 **UDS** (Unified Diagnostic Services) setzt wiederum auf ISO-TP auf und definiert darin sog. 'Services' wie Read or Write Data by Identifier (DID - Data Identifier).
  
@@ -12,15 +14,17 @@ Der ganze Kram kommt nach wie vor aus der Kommunikation in und mit Kraftfahrzeug
  
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/122479122/195b6297-d361-49fe-ae23-401bae7247bb)
 (Quelle: https://www.csselectronics.com/pages/uds-protocol-tutorial-unified-diagnostic-services)
- 
+
+### Open3E
 **Open3E** benutzt die udsoncan Python Bibliothek von [Pier-Yves Lessard](https://github.com/pylessard) und darin implizit auch seine isotp Library (das was uns die ganzen Timeout Probleme beschert...), um damit mit den Viessmann Geräten zu kommunizieren, die eben UDS implementiert haben.
  
 **DID**s (Data Identifier, ein Begriff aus UDS) sind die Nummern, die Viessmann ihren 'Datenpunkten' (**datapoints**) zugeordnet hat. Das sind die **Parameternummern**, die man auch in den Handbüchern findet.
  
-Pier-Yves hat sein System so aufgebaut, dass es die Datenbytes gleich in eine menschenlesbare Form umwandelt (dekodiert oder auch enkodiert beim Schreiben) mittels **Codec**. Diese Codecs haben wir in die **datapoints Dateien** reingeschrieben.
+Pier-Yves hat sein System so aufgebaut, dass es die Datenbytes gleich in eine menschenlesbare Form umwandelt (dekodiert oder auch enkodiert beim Schreiben) mittels **Codec**. Diese **Codecs** haben wir in die **datapoints Dateien** reingeschrieben.
  
 Leider hat Viessman diese Kodierung nicht durchgängig gemacht, sondern machmal hat die gleiche Parameternummer etwas unterschiedliche Inhalte/Formate, deswegen die unterschiedlichen datapoints Dateien für unterschiedliche 'Geräte' (Steuergeräte: **ECU**s - Electronic Control Unit). Die Geschichte mit den datapoints Dateien und dem Overlay Mechanismus habe ich ja mal grob [hier](https://github.com/TheSmartGerman/open3e/wiki/035-Open3Edatapoints-%E2%80%90-die-Zusammenh%C3%A4nge) beschrieben.
  
 Zusätzlich dienen die datapoints Dateien dazu, die in einem Gerät vorhandenen Datenpunkte aufzuzählen, damit es bei einem ReadAll (--scanall) nicht zu einem Fehler kommt, weil ein Datenpunkt nicht gelesen werden kann, weil er nicht da ist.
- 
+
+### DoIP
 **DoIP** (Diagnostics over Internet Protocol) ersetzt im 'WLAN Access Point Modus' (und auch bei der Viessmann-Server Kommunikation) den CAN Bus und ISO-TP, funktioniert 'nach oben' aber 'genauso'. Also kann auch da drauf UDS laufen und das tut es ja auch.
