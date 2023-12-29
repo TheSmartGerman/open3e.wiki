@@ -9,7 +9,7 @@
 > 268 : None,
  
 
-Wenn in einer Open3Edatapoints_Xyz.py bei einem Datenpunkt : None steht heisst das, dass es bei dem Codec (die Interpretation der Daten) keine Änderung gegenüber der (generellen) Open3Edatapoints.py gibt, also es so aussieht wie in Open3Edatapoints.py verzeichnet. Auf dein Beispiel bezogen steht da 
+Wenn in einer Open3Edatapoints_Xyz.py bei einem Datenpunkt `: None` steht heisst das, dass es bei dem Codec (die Interpretation der Daten) keine Änderung gegenüber der (generellen) Open3Edatapoints.py gibt, also es so aussieht wie in Open3Edatapoints.py verzeichnet. Auf dein Beispiel bezogen steht da 
 
 `268 : O3EComplexType(9, "FlowTemperatureSensor", [O3EInt16(2, "Actual", signed=True), O3EInt16(2, "Minimum", signed=True), O3EInt16(2, "Maximum", signed=True), O3EInt16(2, "Average", signed=True), O3EByteVal(1, "Unknown")]),`
 
@@ -25,8 +25,8 @@ Jörg hat die treffende Bezeichnung 'Overlay' für die datapoints_Xyz kreiert:
 
 Die 6yz Tabelle wird über die generelle datapoints drüber gelegt,
 * da wo in der 6yz nix steht, ist auch nix.
-* da wo in der 6yz None steht, scheint der Eintrag aus der generellen datapoints durch,
-* da wo in der 6yz etwas Explizites steht, gilt das Expizite.
+* da wo in der 6yz 'None' steht, scheint der Eintrag aus der generellen datapoints durch,
+* da wo in der 6yz etwas Explizites steht, gilt das Explizite.
 
 Wenn etwas Explizites da steht, kann das zwei Gründe haben:.
 
