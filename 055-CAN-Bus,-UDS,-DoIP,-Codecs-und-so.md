@@ -17,7 +17,7 @@ Auf den beiden Schichten CAN 2.0 kommen sog. higher-layer Protokolle zum Tragen.
  
 Der ganze Kram kommt nach wie vor aus der Kommunikation in und mit Kraftfahrzeugen, und Viessman hat das einfach für seine One Base / E3 Geräte übernommen/adaptiert.
  
-![grafik](https://github.com/TheSmartGerman/open3e/assets/122479122/195b6297-d361-49fe-ae23-401bae7247bb)
+![grafik](https://github.com/TheSmartGerman/open3e/assets/122479122/6f5fab60-11b5-4f52-8e08-bbbc1dffd324)
 
 _(Quelle: https://www.csselectronics.com/pages/uds-protocol-tutorial-unified-diagnostic-services)_
 
