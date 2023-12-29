@@ -7,7 +7,9 @@ eine ganz kurze 'Zusammenfassung':
  
 ### UDS on CAN, ISO-TP 
 Auf den beiden Schichten CAN 2.0 kommen sog. higher-layer Protokolle zum Tragen. Das sind 'Vereinbarungen', wie die 8 Datenbytes und die COB-ID benutzt werden.
+
 **ISO-TP** (Transport Protokoll, 'DoCAN' in der Grafik unten) bildet die verwendete Form zum Übertragen von mehr als 8 Bytes (und auch für kurze Daten).
+
 **UDS** (Unified Diagnostic Services) setzt wiederum auf ISO-TP auf und definiert darin sog. 'Services' wie Read or Write Data by Identifier (DID - Data Identifier).
 
 ### DoIP
@@ -29,7 +31,7 @@ _(Quelle: https://www.csselectronics.com/pages/uds-protocol-tutorial-unified-dia
 Pier-Yves hat sein System so aufgebaut, dass es die Datenbytes gleich in eine menschenlesbare Form umwandelt (dekodiert oder auch enkodiert beim Schreiben) mittels **Codec**. Diese **Codecs** haben wir in die **datapoints Dateien** reingeschrieben.
 
 ### ECU
-Leider hat Viessman diese Kodierung nicht durchgängig gemacht, sondern machmal hat die gleiche Parameternummer auf unterschiedlichen 'Geräten' (**ECU** - Electronic Control Unit, Steuergerät) etwas unterschiedliche Inhalte/Formate. Deswegen die unterschiedlichen datapoints Dateien für unterschiedliche 'Geräte'. Die Kennzeichnung erfolgt hierbei per UDS tx COB-ID des Gerätes. Die Geschichte mit den datapoints Dateien und dem Overlay Mechanismus habe ich ja mal grob [hier](https://github.com/TheSmartGerman/open3e/wiki/035-Open3Edatapoints-%E2%80%90-die-Zusammenh%C3%A4nge) beschrieben.
+Leider hat Viessmann diese Kodierung nicht durchgängig gemacht, sondern machmal hat die gleiche Parameternummer auf unterschiedlichen 'Geräten' (**ECU** - Electronic Control Unit, Steuergerät) etwas unterschiedliche Inhalte/Formate. Deswegen die unterschiedlichen datapoints Dateien für unterschiedliche 'Geräte'. Die Kennzeichnung erfolgt hierbei per UDS tx COB-ID des Gerätes. Die Geschichte mit den datapoints Dateien und dem Overlay Mechanismus habe ich ja mal grob [hier](https://github.com/TheSmartGerman/open3e/wiki/035-Open3Edatapoints-%E2%80%90-die-Zusammenh%C3%A4nge) beschrieben.
  
 Zusätzlich dienen die datapoints Dateien dazu, die in einem Gerät vorhandenen Datenpunkte aufzuzählen, damit es bei einem ReadAll (--scanall) nicht zu einem Fehler kommt, weil ein Datenpunkt nicht gelesen werden kann, weil er nicht da ist.
 
