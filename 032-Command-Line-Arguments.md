@@ -83,13 +83,38 @@ Die komplexen Adressierungen können auch kombiniert werden:
 
 ## MQTT Verbindung und Darstellung
 ### -m | --mqtt
+Die Angebe dieses Arguments bewirkt, dass die ausgelesenen Daten an einen MQTT Broker gesendet werden, so dass sie von dort aus bsw. in eine Hausautomatisierung weiterverteilt werden. Es wird durch Doppelpunkte getrennt die IP Adresse des Brokers, der Port für MQTT und der MQTT Topic angegeben. Der Topic ist frei definierbar.
+
+`-m 192.168.0.1:1883:open3e`
 
 ### -muser | -- mqttuser
+Wenn beim MQTT Broker eine Benutzer/rechte/verwaltung aktiviert ist, wird mit diesem Argument Benutzername und Passwort für die Verbindung mit dem Broker angegeben
+
+`-muser ichuser:meinpasswrd` 
 
 ### -mfstr | --mqttformatstring
+Mit dieser Option wird das Format spezifiziert, wie die Identifikation der Informationen für den MQTT Broker dargestellt wird.
+`-mfstr {ecuAddr:03X}_{device}_{didNumber:04d}_{didName}`
+bewirkt die Darstellung
+- 680_0x680_0256_BusIdentification
+
+Die Sachen hinter dem Doppelpunkt sind Python Formatierungsoptionen für Zahlen. 'X' für hexadezimal, 'd' für dezimale Ganzzahl, '0' für Auffüllen mit führenden Nullen, die Zahl dahinter für die Anzahl Ziffern.
+
+Das 'device' kann in der devices.config auch umbenannt werden, in dem dort der hex Ausdruck vor dem Doppelpunkt und der geschweiften Klammer geändert wird. Wird bsw. `"0x680": {` geändert in `"VitoCal": {`, dann erscheint in der MQTT App
+- 680_VitoCal_0256_BusIdentification
+
+Es können natürlich auch Angaben ausgelassen werden, bsw.
+`-mfstr {device}_{didName}`
+ergibt die Ausgabe
+- VitoCal_BusIdentification
 
 ## MQTT Listener Modus
 ### -l | --listen
+Diese Information bewirkt, dass open3e auf Kommandos lauscht, die ihm per MQTT Broker zukommengelassen werden. Damit kann man aus der MQTT App / Hausautomatisierung heraus die Viessmann Geräte auslesen und auch steuern (genauer gesagt Werte von Datenpunkten lesen und schreiben). hinter dem --listen Argiment wird der dafür abonierte Topic angegeben. Der Topic ist frei definierbar.
+
+`-l open3e/cmnd`
+
+[Beispiele](https://github.com/open3e/open3e/tree/develop#listener-mode) für entsprechende MQTT json Strings finden sich im Readme von open3e.
 
 ## ECU (Electronic Control Unit - Steuergerät)
 Ein Viessmann One-Base (E3 Generation) System umfasst gewöhnlich mehrere ECUs. Die folgenden Parameter dienen dazu, Open3E Informationen zu dem System an die Hand zu geben. 
