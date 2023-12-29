@@ -15,7 +15,7 @@ Auf den beiden Schichten CAN 2.0 kommen sog. higher-layer Protokolle zum Tragen.
 ### DoIP
 **DoIP** (Diagnostics over Internet Protocol) ersetzt im 'WLAN Access Point Modus' (und auch bei der Viessmann-Server Kommunikation) den CAN Bus und ISO-TP, funktioniert 'nach oben' aber 'genauso'. Also kann auch da drauf UDS laufen und das tut es ja auch.
  
-Der ganze Kram kommt nach wie vor aus der Kommunikation in und mit Kraftfahrzeugen, und Viessman hat das einfach für seine One Base / E3 Geräte übernommen/adaptiert.
+Der ganze Kram kommt nach wie vor aus der Kommunikation in und mit Kraftfahrzeugen, und Viessmann hat das einfach für seine One Base / E3 Geräte übernommen/adaptiert.
  
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/122479122/6f5fab60-11b5-4f52-8e08-bbbc1dffd324)
 
@@ -33,7 +33,7 @@ Pier-Yves hat sein System so aufgebaut, dass es die Datenbytes gleich in eine me
 ### ECU
 Eine **ECU** (Electronic Control Unit) ist ein Steuergerät. In fast jedem Viessmann E3 Gerät gibt es mehrere davon (wie auch im Auto - Motorsteuergerät, Steuergeräte für die Xenon Scheinwerfer, ...), und gewöhnlich auch ein Führungsgerät, die **MCU** (Main Control Unit). Dieses hat immer die Adresse (tx COB-ID) 680h und antwortet unter 690h.
 
-Leider hat Viessmann diese Kodierung der Daten der Datenpunkte nicht durchgängig gemacht, sondern machmal hat die gleiche Parameternummer auf unterschiedlichen Steuergeräten (**ECU**s) etwas unterschiedliche Formate/Inhalte. Deswegen die unterschiedlichen datapoints Dateien für unterschiedliche 'Units'. Die Kennzeichnung erfolgt hierbei per UDS tx COB-ID des Gerätes (ECU). Die Geschichte mit den datapoints Dateien und dem **Overlay Mechanismus** habe ich ja mal grob [hier](https://github.com/TheSmartGerman/open3e/wiki/035-Open3Edatapoints-%E2%80%90-die-Zusammenh%C3%A4nge) beschrieben.
+Leider hat Viessmann diese Kodierung der Daten der Datenpunkte nicht durchgängig gemacht, sondern machmal hat die gleiche Parameternummer auf unterschiedlichen Steuergeräten (**ECU**s) etwas unterschiedliche Formate/Inhalte. Deswegen die unterschiedlichen datapoints Dateien für unterschiedliche ECUs. Die Kennzeichnung erfolgt hierbei per UDS tx COB-ID des Gerätes (ECU). Die Geschichte mit den datapoints Dateien und dem **Overlay Mechanismus** habe ich ja mal grob [hier](https://github.com/TheSmartGerman/open3e/wiki/035-Open3Edatapoints-%E2%80%90-die-Zusammenh%C3%A4nge) beschrieben.
  
 Zusätzlich dienen die datapoints Dateien dazu, die in einem Gerät vorhandenen Datenpunkte aufzuzählen, damit es bei einem ReadAll (--scanall) nicht zu einem Fehler kommt, weil ein Datenpunkt nicht gelesen werden kann, weil er nicht da ist.
 
