@@ -1,7 +1,7 @@
 eine ganz kurze 'Zusammenfassung':
 
 ### CAN Bus
-**CAN Bus** (Controller Area Network) ist ein ziemlich genialer Bus zur Kommunikation zwischen allen möglichen "Geräten". Er wurde 1983 von Bosch entwickelt vornehmlich zum Einsatz in Kraftfahrzeugen, wo er auch heute noch Standard ist (langsam hält da auch Ethernet Einzug). Er ist sehr robust (gegen Störungen uns so) und er ist ein Multi-Master System. Jeder darf was sagen, je niedriger die COB-ID (bei uns meist dieses 680/690h und so), desto höher die Priorität, falls grad mehrere was sagen wollen.
+**CAN Bus** (Controller Area Network) ist ein ziemlich genialer Bus zur Kommunikation zwischen allen möglichen "Geräten". Er wurde 1983 von Bosch entwickelt vornehmlich zum Einsatz in Kraftfahrzeugen, wo er auch heute noch Standard ist (langsam hält da auch Ethernet Einzug). Er ist sehr robust (gegen Störungen uns so) und er ist ein Multi-Master System. Jeder darf was sagen, je niedriger die COB-ID (bei uns meist dieses 680/690h und so), desto höher die Priorität, falls grad mehrere was sagen wollen (-> Arbitrierung).
  
 **CAN 2.0** (Bosch) realisiert die beiden untersten Schichten des Osi Modells - die pyhsikalische Schicht (die 2/3 Drähte und die Sache mit dominantem und rezessivem 'Signal') und den Data Link Layer. Zweiteres ist das, was candump auswirft - diese **Frames mit COB-ID und den 8 Datenbytes** (es steckt noch etwas mehr drin, aber das ist für uns nicht soo relevant, das ist mehr zum Funktionieren des Data Links).
  
@@ -21,12 +21,15 @@ _(Quelle: https://www.csselectronics.com/pages/uds-protocol-tutorial-unified-dia
 
 ### Open3E
 **Open3E** benutzt die udsoncan Python Bibliothek von [Pier-Yves Lessard](https://github.com/pylessard) und darin implizit auch seine isotp Library (das was uns die ganzen Timeout Probleme beschert...), um damit mit den Viessmann Geräten zu kommunizieren, die eben UDS implementiert haben.
- 
+
+### DID 
 **DID**s (Data Identifier, ein Begriff aus UDS) sind die Nummern, die Viessmann ihren 'Datenpunkten' (**datapoints**) zugeordnet hat. Das sind die **Parameternummern**, die man auch in den Handbüchern findet.
- 
+
+### Codecs, datapoints Dateien
 Pier-Yves hat sein System so aufgebaut, dass es die Datenbytes gleich in eine menschenlesbare Form umwandelt (dekodiert oder auch enkodiert beim Schreiben) mittels **Codec**. Diese **Codecs** haben wir in die **datapoints Dateien** reingeschrieben.
- 
-Leider hat Viessman diese Kodierung nicht durchgängig gemacht, sondern machmal hat die gleiche Parameternummer etwas unterschiedliche Inhalte/Formate, deswegen die unterschiedlichen datapoints Dateien für unterschiedliche 'Geräte' (Steuergeräte: **ECU**s - Electronic Control Unit). Die Geschichte mit den datapoints Dateien und dem Overlay Mechanismus habe ich ja mal grob [hier](https://github.com/TheSmartGerman/open3e/wiki/035-Open3Edatapoints-%E2%80%90-die-Zusammenh%C3%A4nge) beschrieben.
+
+### ECU
+Leider hat Viessman diese Kodierung nicht durchgängig gemacht, sondern machmal hat die gleiche Parameternummer auf unterschiedlichen 'Geräten' (**ECU** - Electronic Control Unit, Steuergerät) etwas unterschiedliche Inhalte/Formate. Deswegen die unterschiedlichen datapoints Dateien für unterschiedliche 'Geräte'. Die Kennzeichnung erfolgt hierbei per UDS tx COB-ID des Gerätes. Die Geschichte mit den datapoints Dateien und dem Overlay Mechanismus habe ich ja mal grob [hier](https://github.com/TheSmartGerman/open3e/wiki/035-Open3Edatapoints-%E2%80%90-die-Zusammenh%C3%A4nge) beschrieben.
  
 Zusätzlich dienen die datapoints Dateien dazu, die in einem Gerät vorhandenen Datenpunkte aufzuzählen, damit es bei einem ReadAll (--scanall) nicht zu einem Fehler kommt, weil ein Datenpunkt nicht gelesen werden kann, weil er nicht da ist.
 
