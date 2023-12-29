@@ -20,7 +20,7 @@ Dass der Datenpunkt trotzdem in der Open3Edatapoints_680.py aufgeführt ist, hat
 
  
 
-Jörg hat die treffende Bezeichnung 'Overlay' für die datapoints_Xyz kreiert:
+Jörg hat die treffende Bezeichnung '**Overlay**' für die datapoints_Xyz kreiert:
 
 Die 6yz Tabelle wird über die generelle datapoints drüber gelegt,
 * da wo in der 6yz nix steht, ist auch nix.
