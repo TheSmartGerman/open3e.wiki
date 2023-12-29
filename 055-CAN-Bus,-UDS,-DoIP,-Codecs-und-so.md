@@ -8,7 +8,7 @@ eine ganz kurze 'Zusammenfassung':
 ### UDS on CAN, ISO-TP 
 Auf den beiden Schichten CAN 2.0 kommen sog. higher-layer Protokolle zum Tragen. Das sind 'Vereinbarungen', wie die 8 Datenbytes und die COB-ID benutzt werden.
 
-**ISO-TP** (Transport Protokoll, 'DoCAN' in der Grafik unten) bildet die verwendete Form zum Übertragen von mehr als 8 Bytes (und auch für kurze Daten).
+**ISO-TP** (standradisiertes Transport Protokoll, 'DoCAN' in der Grafik unten) bildet die verwendete Form zum Übertragen von mehr als 8 Bytes (und auch für kurze Daten).
 
 **UDS** (Unified Diagnostic Services) setzt wiederum auf ISO-TP auf und definiert darin sog. 'Services' wie Read or Write Data by Identifier (DID - Data Identifier).
 
