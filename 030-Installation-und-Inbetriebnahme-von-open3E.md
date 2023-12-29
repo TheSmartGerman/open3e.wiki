@@ -84,7 +84,7 @@ Falls Du MQTT mit Username und Passwort verwendest, musst Du diese Angaben in ei
 
  
 
-Die datapointsVdens, Vcal, VX3, ... sind nicht mehr auf Stand (oder auf einem ganz bestimmten) und passen in vielen Fällen nicht zur Anlage. [@GW3](https://www.viessmann-community.com/t5/user/viewprofilepage/user-id/54456) du hast doch überhaupt keine Vitodens, oder?
+Die datapointsVdens, Vcal, VX3, ... sind nicht mehr auf Stand (oder auf einem ganz bestimmten) und passen in vielen Fällen nicht zur Anlage. 
 
 # Script bei Systemstart automatisch starten
 
