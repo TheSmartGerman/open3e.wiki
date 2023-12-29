@@ -22,7 +22,7 @@ Der ganze Kram kommt nach wie vor aus der Kommunikation in und mit Kraftfahrzeug
 _(Quelle: https://www.csselectronics.com/pages/uds-protocol-tutorial-unified-diagnostic-services)_
 
 ### Open3E
-**Open3E** benutzt die udsoncan Python Bibliothek von [Pier-Yves Lessard](https://github.com/pylessard) und darin implizit auch seine isotp Library (das was uns die ganzen Timeout Probleme beschert...), um damit mit den Viessmann Geräten zu kommunizieren, die eben UDS implementiert haben.
+**Open3E** benutzt die udsoncan Python Bibliothek von [Pier-Yves Lessard](https://github.com/pylessard) und darin implizit auch seine isotp Library (das was uns die ganzen Timeout Probleme beschert, wobei Pier-Yves da nichts für kann und einen sehr guten Job gemacht hat), um damit mit den Viessmann Geräten zu kommunizieren, die eben UDS implementiert haben.
 
 ### DID 
 **DID**s (Data Identifier, ein Begriff aus UDS) sind die Nummern, die Viessmann ihren 'Datenpunkten' (**datapoints**) zugeordnet hat. Das sind die **Parameternummern**, die man auch in den Handbüchern findet.
