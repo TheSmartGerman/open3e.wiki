@@ -12,13 +12,9 @@ Wenn in einer Open3Edatapoints_Xyz.py bei einem Datenpunkt `: None` steht heisst
 
 `268 : O3EComplexType(9, "FlowTemperatureSensor", [O3EInt16(2, "Actual", signed=True), O3EInt16(2, "Minimum", signed=True), O3EInt16(2, "Maximum", signed=True), O3EInt16(2, "Average", signed=True), O3EByteVal(1, "Unknown")]),`
 
- und so ist es dann auch bei deinem gescannten Device.
+und so ist es dann auch bei deinem gescannten Device.
 
- 
-
-Dass der Datenpunkt trotzdem in der Open3Edatapoints_680.py aufgeführt ist, hat den Zweck, anzuzeigen, dass der Datenpunkt bei ECU 0x680 existiert (in der Open3Edatapoints.py stehen ja auch noch ganz viele Datenpunkte, die auf der 0x680 nicht existieren). Das ist wichtig für ein --scanall.
-
- 
+Dass der Datenpunkt trotzdem in der Open3Edatapoints_680.py aufgeführt ist, hat den Zweck, anzuzeigen, dass der Datenpunkt bei ECU 0x680 existiert. In der Open3Edatapoints.py stehen ja auch noch ganz viele Datenpunkte, die auf der 0x680 nicht existieren. Das ist wichtig für ein --scanall.
 
 Jörg hat die treffende Bezeichnung '**Overlay**' für die datapoints_Xyz kreiert:
 
