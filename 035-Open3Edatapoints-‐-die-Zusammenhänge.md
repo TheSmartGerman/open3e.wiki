@@ -37,4 +37,4 @@ Bei 1. wäre es sinnvoll, den Eintrag in die generelle offizielle Open3Edatapoin
 Bei 2. lohnt es nachzusehen, ob es sich in der generellen Tabelle um einen 'einfachen' Codec handelt. Ist es bsw. dort ein O3EUtf8, so liegt die Vermutung nahe, dass es auch ein Utf8 String ist, lediglich mit einer anderen Länge. Dann kann man das in seiner lokalen datapoints_6yz auch so reinschreiben und hat dann die Klartext/de/codierung mit passender Länge. Wenn es etwas complex/er/es ist, muss man gucken...
 
 
-Für 1. wäre es schön, wenn auf Dauer mal alle Leute entweder ihre _6yx.py's bei uns einschicken (z.B. an open3e/at/web.de) oder selber die entsprechenden Datenpunkte in der Open3Edatapoints.py im abnoname/open3e develop branch ergänzen (per Fork -> einpflegen -> zum Mergen pushen).
+Für 1. wäre es schön, wenn auf Dauer mal alle Leute entweder ihre _6yx.py's bei uns einschicken (z.B. an open3e/at/web.de) oder selber die entsprechenden Datenpunkte in der Open3Edatapoints.py im [open3e develop branch](https://github.com/open3e/open3e/tree/develop) ergänzen (per Fork -> einpflegen -> zum Mergen pushen).
