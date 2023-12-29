@@ -31,7 +31,7 @@ _(Quelle: https://www.csselectronics.com/pages/uds-protocol-tutorial-unified-dia
 Pier-Yves hat sein System so aufgebaut, dass es die Datenbytes gleich in eine menschenlesbare Form umwandelt (dekodiert oder auch enkodiert beim Schreiben) mittels **Codec**. Diese **Codecs** haben wir in die **datapoints Dateien** reingeschrieben.
 
 ### ECU
-Eine **ECU** (Electronic Control Unit) ist ein Steuergerät. In fast jedem Viessmann E3 Gerät gibt es mehrere davon (wie auch im Auto - Motorsteuergerät, Steuergeräte für die Xenon Scheinwerfer, ...), und gewöhnlich auch eine **MCU** (Main Control Unit), das Führungsgerät. Dieses hat immer die Adresse (tx COB-ID) 680h und antwortet unter 690h.
+Eine **ECU** (Electronic Control Unit) ist ein Steuergerät. In fast jedem Viessmann E3 Gerät gibt es mehrere davon (wie auch im Auto - Motorsteuergerät, Steuergeräte für die Xenon Scheinwerfer, ...), und gewöhnlich auch ein Führungsgerät, die **MCU** (Main Control Unit). Dieses hat immer die Adresse (tx COB-ID) 680h und antwortet unter 690h.
 
 Leider hat Viessmann diese Kodierung der Daten der Datenpunkte nicht durchgängig gemacht, sondern machmal hat die gleiche Parameternummer auf unterschiedlichen Steuergeräten (**ECU**s) etwas unterschiedliche Formate/Inhalte. Deswegen die unterschiedlichen datapoints Dateien für unterschiedliche 'Units'. Die Kennzeichnung erfolgt hierbei per UDS tx COB-ID des Gerätes (ECU). Die Geschichte mit den datapoints Dateien und dem **Overlay Mechanismus** habe ich ja mal grob [hier](https://github.com/TheSmartGerman/open3e/wiki/035-Open3Edatapoints-%E2%80%90-die-Zusammenh%C3%A4nge) beschrieben.
  
