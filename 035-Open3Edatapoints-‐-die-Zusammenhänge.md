@@ -2,12 +2,11 @@
 
 ## <vorläufig... nur Merker... aus V-Thread rüberkopiert...>
 
-> found 268:9:FlowTemperatureSensor
-
-> in dem File Open3Edatapoints_680.py steht
-
-> 268 : None,
- 
+```
+found 268:9:FlowTemperatureSensor
+in dem File Open3Edatapoints_680.py steht
+268 : None,
+``` 
 
 Wenn in einer Open3Edatapoints_Xyz.py bei einem Datenpunkt `: None` steht heisst das, dass es bei dem Codec (die Interpretation der Daten) keine Änderung gegenüber der (generellen) Open3Edatapoints.py gibt, also es so aussieht wie in Open3Edatapoints.py verzeichnet. Auf dein Beispiel bezogen steht da 
 
