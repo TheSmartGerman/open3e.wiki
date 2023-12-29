@@ -22,10 +22,10 @@ Dass der Datenpunkt trotzdem in der Open3Edatapoints_680.py aufgeführt ist, hat
 
 Jörg hat die treffende Bezeichnung '**Overlay**' für die datapoints_Xyz kreiert:
 
-Die 6yz Tabelle wird über die generelle datapoints drüber gelegt,
-* da wo in der 6yz nix steht, ist auch nix.
-* da wo in der 6yz 'None' steht, scheint der Eintrag aus der generellen datapoints durch,
-* da wo in der 6yz etwas Explizites steht, gilt das Explizite.
+Die Xyz Tabelle wird über die generelle Open3Edatapoints.py drüber gelegt,
+* da wo in der Xyz nix steht, ist auch nix.
+* da wo in der Xyz 'None' steht, scheint der Eintrag aus der generellen datapoints durch,
+* da wo in der Xyz etwas Explizites steht, gilt das Explizite.
 
 Wenn etwas Explizites da steht, kann das zwei Gründe haben:.
 
@@ -36,6 +36,5 @@ Bei 1. wäre es sinnvoll, den Eintrag in die generelle offizielle Open3Edatapoin
 
 Bei 2. lohnt es nachzusehen, ob es sich in der generellen Tabelle um einen 'einfachen' Codec handelt. Ist es bsw. dort ein O3EUtf8, so liegt die Vermutung nahe, dass es auch ein Utf8 String ist, lediglich mit einer anderen Länge. Dann kann man das in seiner lokalen datapoints_6yz auch so reinschreiben und hat dann die Klartext/de/codierung mit passender Länge. Wenn es etwas complex/er/es ist, muss man gucken...
 
- 
 
-Für 1. wäre es schön, wenn auf Dauer mal alle Leute entweder ihre _6yx.py's bei uns 'einschicken' oder selber die entsprechenden Datenpunkte in der Open3Edatapoints.py im abnoname/open3e develop branch ergänzen (per Fork -> einpflegen -> zum Mergen pushen).
+Für 1. wäre es schön, wenn auf Dauer mal alle Leute entweder ihre _6yx.py's bei uns einschicken (z.B. an open3e/at/web.de) oder selber die entsprechenden Datenpunkte in der Open3Edatapoints.py im abnoname/open3e develop branch ergänzen (per Fork -> einpflegen -> zum Mergen pushen).
