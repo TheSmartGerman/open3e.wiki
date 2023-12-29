@@ -100,7 +100,7 @@ bewirkt die Darstellung
 
 Die Sachen hinter dem Doppelpunkt sind Python Formatierungsoptionen für Zahlen. 'X' für hexadezimal, 'd' für dezimale Ganzzahl, '0' für Auffüllen mit führenden Nullen, die Zahl dahinter für die Anzahl Ziffern.
 
-Das 'device' kann in der devices.config auch umbenannt werden, in dem dort der hex Ausdruck vor dem Doppelpunkt und der geschweiften Klammer geändert wird. Wird bsw. `"0x680": {` geändert in `"VitoCal": {`, dann erscheint in der MQTT App
+Das 'device' kann in der devices.json auch umbenannt werden, in dem dort der hex Ausdruck vor dem Doppelpunkt und der geschweiften Klammer geändert wird. Wird bsw. `"0x680": {` geändert in `"VitoCal": {`, dann erscheint in der MQTT App
 - 680_VitoCal_0256_BusIdentification
 
 Es können natürlich auch Angaben ausgelassen werden, bsw.
