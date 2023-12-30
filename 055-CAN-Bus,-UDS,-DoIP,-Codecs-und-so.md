@@ -32,7 +32,7 @@ Der ganze Kram kommt nach wie vor aus der Kommunikation in und mit Kraftfahrzeug
 **DID**s (Data Identifier, ein Begriff aus UDS) sind die Nummern, die Viessmann ihren 'Datenpunkten' (**datapoints**) zugeordnet hat. Das sind die **Parameternummern**, die man auch in den Handbüchern findet.
 
 ### Codecs, datapoints Dateien
-Pier-Yves hat sein System so aufgebaut, dass es die Datenbytes gleich in eine menschenlesbare Form umwandelt (dekodiert oder auch enkodiert beim Schreiben) mittels **Codec**. Diese **Codecs** haben wir in die **Open3Edatapoints\**.py** Dateien reingeschrieben und in **Open3Ecodecs.py** definiert. Warum es mehrere datapoints Dateien gibt wird gleich erklärt.
+Pier-Yves hat sein System so aufgebaut, dass es die Datenbytes eines Datenpunktes gleich in eine menschenlesbare Form umwandelt (dekodiert oder auch enkodiert beim Schreiben) mittels **Codec**. Diese **Codecs** haben wir für jeden Datenpunkt in die **Open3Edatapoints\**.py** Dateien reingeschrieben und in **Open3Ecodecs.py** definiert. Warum es mehrere datapoints Dateien gibt wird gleich erklärt.
 
 ### ECU
 Eine **ECU** (Electronic Control Unit) ist ein Steuergerät. In fast jedem Viessmann E3 Gerät gibt es mehrere davon (wie auch im Auto - Motorsteuergerät, Steuergeräte für die Xenon Scheinwerfer, ...), und gewöhnlich auch ein Führungsgerät, die **MCU** (Main Control Unit). Dieses hat bei E3 immer die Adresse (tx COB-ID) 680h und antwortet unter 690h.
