@@ -1,12 +1,16 @@
 eine ganz kurze 'Zusammenfassung':
-
+ 
 ### CAN Bus
-**CAN Bus** (Controller Area Network) ist ein ziemlich genialer Bus zur Kommunikation zwischen allen möglichen "Geräten". Er wurde 1983 von Bosch entwickelt vornehmlich zum Einsatz in Kraftfahrzeugen, wo er auch heute noch Standard ist (langsam hält da auch Ethernet Einzug). Er ist sehr robust (gegen Störungen uns so) und er ist ein Multi-Master System. Jeder darf was sagen, je niedriger die COB-ID (bei uns meist dieses 680/690h und so), desto höher die Priorität, falls grad mehrere was sagen wollen (-> Arbitrierung).
+
+Die Viessmann One Base Geräte (E3 Generation) haben ja bekanntlich einen CAN Bus.
+
+**CAN Bus** (Controller Area Network) ist ein ziemlich genialer Bus zur Kommunikation zwischen allen möglichen "Geräten". Er wurde 1983 von Bosch entwickelt vornehmlich zum Einsatz in Kraftfahrzeugen, wo er auch heute noch Standard ist (langsam hält da auch Ethernet Einzug). Er ist sehr robust (gegen Störungen uns so) und er ist ein Multi-Master System: Jeder darf was sagen, im Gegensatz zu Master-Slave Systemen, wo gewöhnlich ein Slave immer nur sprechen darf, wenn er vom Master gefragt wird. Je niedriger die COB-ID (bei uns meist dieses 680/690h und so), desto höher die Priorität, falls grad mehrere was sagen wollen (-> Arbitrierung).
  
 **CAN 2.0** (Bosch) realisiert die beiden untersten Schichten des Osi Modells - die pyhsikalische Schicht (die 2/3 Drähte und die Sache mit dominantem und rezessivem 'Signal') und den Data Link Layer. Zweiteres ist das, was candump auswirft - diese **Frames mit COB-ID und den 8 Datenbytes** (es steckt noch etwas mehr drin, aber das ist für uns nicht soo relevant, das ist mehr zum Funktionieren des Data Links).
  
 ### UDS on CAN, ISO-TP 
-Auf den beiden Schichten CAN 2.0 kommen sog. higher-layer Protokolle zum Tragen. Das sind 'Vereinbarungen', wie die 8 Datenbytes und die COB-ID benutzt werden. **CANopen** ist auch so ein higher-Layer Protokoll, was sich über mehrere Schichten erstreckt und beispielsweise von dem (von Viessmann zugekauften) Energiezähler E380 benutzt wird. Wenn gewisse Regeln beachtet werden, ist es möglich, mehrere unterschiedliche höhere Protokolle nebeneinander auf unteren Schichten zu benutzen. 
+Auf den beiden Schichten CAN 2.0 kommen sog. higher-layer Protokolle zum Tragen. Das sind 'Vereinbarungen', wie die 8 Datenbytes und die COB-ID benutzt werden. **CANopen** ist auch so ein higher-Layer Protokoll, was sich über mehrere Schichten erstreckt und beispielsweise von dem (von Viessmann zugekauften) Energiezähler E380 benutzt wird. Wenn gewisse Regeln beachtet werden, ist es möglich, mehrere unterschiedliche höhere Protokolle nebeneinander auf unteren Schichten zu benutzen.
+
 
 **ISO-TP** (standradisiertes Transport Protokoll, 'DoCAN' in der Grafik unten) bildet die verwendete Form zum Übertragen von mehr als 8 Bytes (und auch für kurze Daten).
 
