@@ -18,12 +18,12 @@ Auf den beiden Schichten CAN 2.0 kommen sog. higher-layer Protokolle zum Tragen.
 
 ### DoIP
 **DoIP** (Diagnostics over Internet Protocol) ersetzt im 'WLAN Access Point Modus' (und auch bei der Viessmann-Server Kommunikation) den CAN Bus und ISO-TP, funktioniert 'nach oben' aber 'genauso'. Also kann auch da drauf UDS laufen und das tut es ja auch.
- 
-Der ganze Kram kommt nach wie vor aus der Kommunikation in und mit Kraftfahrzeugen, und Viessmann hat das einfach für seine One Base / E3 Geräte übernommen/adaptiert.
- 
+  
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/122479122/6f5fab60-11b5-4f52-8e08-bbbc1dffd324)
 
 _(Quelle: https://www.csselectronics.com/pages/uds-protocol-tutorial-unified-diagnostic-services)_
+
+Der ganze Kram kommt nach wie vor aus der Kommunikation in und mit Kraftfahrzeugen, und Viessmann hat das einfach für seine One Base / E3 Geräte übernommen/adaptiert.
 
 ### Open3E
 **Open3E** benutzt die udsoncan Python Bibliothek von [Pier-Yves Lessard](https://github.com/pylessard) und darin implizit auch seine isotp Library (das was uns die ganzen Timeout Probleme beschert, wobei Pier-Yves da nichts für kann und einen sehr guten Job gemacht hat), um damit mit den Viessmann Geräten zu kommunizieren, die eben UDS implementiert haben.
