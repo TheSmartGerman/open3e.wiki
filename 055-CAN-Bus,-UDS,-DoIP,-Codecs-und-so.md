@@ -2,7 +2,7 @@ eine ganz kurze 'Zusammenfassung':
  
 ### CAN Bus
 
-Die Viessmann One Base Geräte (E3 Generation) haben ja bekanntlich einen CAN Bus.
+Die Viessmann One Base Geräte (E3 Generation) haben ja bekanntlich einen CAN Bus, und open3e benutzt den (vorrangig), um mit den Geräten zu kommunizieren.
 
 **CAN Bus** (Controller Area Network) ist ein ziemlich genialer Bus zur Kommunikation zwischen allen möglichen "Geräten". Er wurde 1983 von Bosch entwickelt vornehmlich zum Einsatz in Kraftfahrzeugen, wo er auch heute noch Standard ist (langsam hält da auch Ethernet Einzug). Er ist sehr robust (gegen Störungen uns so) und er ist ein Multi-Master System: Jeder darf was sagen, im Gegensatz zu Master-Slave Systemen, wo gewöhnlich ein Slave immer nur sprechen darf, wenn er vom Master gefragt wird. Je niedriger die COB-ID (bei uns meist dieses 680/690h und so), desto höher die Priorität, falls grad mehrere was sagen wollen (-> Arbitrierung).
  
