@@ -4,7 +4,7 @@ Der USB2CAN Adapter von INNO Maker ist z.B. bei Amazon zu bekommen: https://www.
 
 ![HerrP_0-1692178527286](https://github.com/TheSmartGerman/open3e/assets/9676982/ee04bbb2-9002-495f-b95f-0a06d6fda793)
 
-![HerrP_0-1692178527286](https://github.com/TheSmartGerman/open3e/images/Can_Adapter.png)
+![HerrP_0-1692178527286](https://github.com/TheSmartGerman/open3e.wiki/images/Can_Adapter.png)
 
 Dieser wird auch gleich mit einem passenden DSUB-9 Adapter geliefert.
 
